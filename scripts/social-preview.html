@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>greatshot.css social preview</title>
+<link rel="stylesheet" href="../src/greatshot.css">
+<style>
+  body.gs { display: grid; place-items: center; width: 1200px; height: 630px; }
+  .gs-window { padding: 18px; border-width: 3px; }
+  .gs-window__title {
+    margin: -12px -12px 18px;
+    padding: 8px 14px;
+    font-size: 44px;
+    letter-spacing: 1px;
+    color: #ddd;
+  }
+  .keys { display: grid; grid-template-columns: repeat(3, 328px); gap: 14px; }
+  .gs-btn {
+    height: 214px;
+    padding: 36px 0 0;
+    border: 3px solid #171a18;
+    font-size: 200px;
+    line-height: 1;
+    color: #b9bbb8;
+    text-shadow: 4px 5px #0009;
+  }
+  .gs-btn.highlight { background: var(--gs-highlight); color: var(--gs-accent); }
+</style>
+</head>
+<body class="gs">
+  <main class="gs-window">
+    <h1 class="gs-window__title">greatshot.css</h1>
+    <div class="keys">
+      <button class="gs-btn">E</button>
+      <button class="gs-btn">T</button>
+      <button class="gs-btn highlight">.</button>
+      <button class="gs-btn">C</button>
+      <button class="gs-btn">S</button>
+      <button class="gs-btn">S</button>
+    </div>
+  </main>
+</body>
+</html>

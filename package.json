@@ -6,6 +6,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
+    "render:preview": "node scripts/render-preview.js",
     "build": "vite build",
     "build:css": "npm run build:prefix && npm run build:min",
     "build:prefix": "postcss --use autoprefixer --no-map -o css/greatshot.css src/greatshot.css",

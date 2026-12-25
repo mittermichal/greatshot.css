@@ -159,6 +159,10 @@ optional span displays the current stage inside the bar.
 
 `npm install`, `npm run dev`, and `npm run build:css` to regenerate `css/`.
 
+Open `scripts/social-preview.html` to edit the 1200 × 630 social card. Run
+`npm run render:preview` to regenerate `social-preview.png` with headless Chrome.
+Set `CHROME_BIN` if your Chrome or Chromium executable is not named `google-chrome`.
+
 ## Licence
 
 GPLv3 with additional terms, see `LICENSE` and `NOTICE`.
