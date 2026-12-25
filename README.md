@@ -6,6 +6,11 @@ Menu styling and widget behaviour are derived from the GPLv3 source of Wolfenste
 and ET: Legacy. No game artwork is included.
 Not affiliated with or endorsed by id Software, ZeniMax or the ET: Legacy team.
 
+## Showcase
+
+[DancingSoldat](https://dance.greatshot.xyz/) uses greatshot.css for its interface.
+[View the source on GitHub](https://github.com/mittermichal/DancingSoldat).
+
 ## Use
 
 ```html

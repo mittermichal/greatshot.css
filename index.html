@@ -9,8 +9,8 @@
 <style>
   main { max-width: 61rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
-  header p a { color: inherit; text-underline-offset: 0.15em; }
-  header p a:hover { color: white; }
+  header p a, #credits dd a { color: inherit; text-underline-offset: 0.15em; }
+  header p a:hover, #credits dd a:hover { color: white; }
   .header-actions { display: flex; align-items: center; gap: 0.75rem; }
   .header-actions .gs-row { grid-template-columns: max-content 7rem; }
   .header-actions .github { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; }
@@ -38,8 +38,9 @@
   #credits h2 { margin: 0; font: 900 clamp(1.5rem, 7vw, 2.5rem)/1.1 var(--gs-font); text-transform: uppercase; }
   #credits p { margin: 0.4rem 0 0; text-wrap: balance; }
   #credits dl { margin: 0; }
-  #credits dt { margin: 1.15rem 0 0.25rem; color: #ff4949; font: 900 0.875rem/1.2 var(--gs-font); text-transform: uppercase; }
+  #credits dt { margin: 0.9rem 0 0.25rem; color: #ff4949; font: 900 0.875rem/1.2 var(--gs-font); text-transform: uppercase; }
   #credits dd { margin: 0; }
+  #credits dd a { color: var(--gs-accent); }
   #credits .gs-btn { text-decoration: none; }
   @media (max-width: 24rem) {
     #credits .gs-btn { font-size: 0.875rem; }
@@ -72,7 +73,8 @@
       <h1 tabindex="-1">greatshot.css</h1>
       <p>CSS library based on Wolfenstein: Enemy Territory UI.<br>
         Licensed under <span class="gs-tooltip"><a href="https://github.com/mittermichal/greatshot.css/blob/main/LICENSE" aria-describedby="tip-licence">GPLv3 with additional terms</a><span role="tooltip" id="tip-licence">greatshot.css adapts menu code from ET: Legacy, which uses GPLv3 with additional terms from the original Wolfenstein: Enemy Territory source release.</span></span>.<br>
-        Inspired by <span class="gs-tooltip"><a href="https://github.com/ekmas/cs16.css" aria-describedby="tip-cs16">cs16.css</a><span role="tooltip" id="tip-cs16">View Samuel Breznjak’s CSS library inspired by Counter-Strike 1.6 on GitHub.</span></span>.</p>
+        Inspired by <span class="gs-tooltip"><a href="https://github.com/ekmas/cs16.css" aria-describedby="tip-cs16">cs16.css</a><span role="tooltip" id="tip-cs16">View Samuel Breznjak’s CSS library inspired by Counter-Strike 1.6 on GitHub.</span></span>.<br>
+        Used in <span class="gs-tooltip"><a href="https://dance.greatshot.xyz/" aria-describedby="tip-dance">DancingSoldat</a><span role="tooltip" id="tip-dance">See greatshot.css in action on the DancingSoldat site.</span></span>.</p>
     </div>
     <div class="header-actions">
       <div class="gs-row gs-tooltip"><label for="team">Color:</label>
@@ -413,6 +415,8 @@
           <dd>cs16.css by Samuel Breznjak</dd>
           <dt>Typeface</dt>
           <dd>Courier Prime</dd>
+          <dt>Projects using greatshot.css</dt>
+          <dd><a href="https://dance.greatshot.xyz/">DancingSoldat</a></dd>
         </dl>
       </div>
       <div class="gs-actions">
