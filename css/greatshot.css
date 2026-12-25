@@ -80,8 +80,8 @@
   -webkit-appearance: none;
      -moz-appearance: none;
           appearance: none; padding-right: 2.4rem; cursor: pointer;
-  background: linear-gradient(45deg, transparent 50%, var(--gs-accent) 50%) right 1.05rem center / 0.4rem 0.4rem no-repeat,
-    linear-gradient(-45deg, transparent 50%, var(--gs-accent) 50%) right 0.65rem center / 0.4rem 0.4rem no-repeat,
+  background: conic-gradient(from -45deg at 50% 100%, var(--gs-accent) 90deg, transparent 0)
+      right 0.6rem center / 0.8rem 0.4rem no-repeat,
     linear-gradient(var(--gs-line), var(--gs-line)) right 2rem center / 1px 100% no-repeat, var(--gs-well);
 }
 .gs-select option { background: var(--gs-well); color: var(--gs-text); }
