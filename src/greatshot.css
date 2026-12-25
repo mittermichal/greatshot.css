@@ -169,14 +169,15 @@
 .gs-tabs > input:checked + label + section { display: block; }
 
 /* List: fixed columns, translucent overlay on the selected row */
-.gs-list { max-height: 16rem; overflow: auto; background: var(--gs-well); }
+.gs-list { max-height: 16rem; overflow: auto; scroll-padding-top: 1.7rem; background: var(--gs-well); }
 .gs-list table { width: 100%; min-width: 34rem; border-collapse: collapse; table-layout: fixed; }
 .gs-list th { position: sticky; top: 0; z-index: 1; padding: 0; background: #191919; text-align: left; }
 .gs-list th button { width: 100%; padding: 0.2rem 0.5rem; border: 0; background: none; color: var(--gs-text); font: inherit; text-transform: uppercase; text-align: left; cursor: pointer; }
 .gs-list th button:hover, .gs-list th[aria-sort] button { color: var(--gs-accent); }
+.gs-list th[aria-sort], .gs-list td.is-sorted { background-image: linear-gradient(rgb(89 89 89 / 20%) 0 100%); }
 .gs-list th button:focus-visible { outline-offset: -2px; }
-.gs-list th[aria-sort="ascending"] button::after { content: " \2191"; }
-.gs-list th[aria-sort="descending"] button::after { content: " \2193"; }
+.gs-list--sort-arrows th[aria-sort="ascending"] button::after { content: " \2191"; }
+.gs-list--sort-arrows th[aria-sort="descending"] button::after { content: " \2193"; }
 .gs-list td { padding: 0.08rem 0.5rem; overflow: hidden; font-family: var(--gs-mono); text-overflow: ellipsis; white-space: nowrap; }
 .gs-list tbody tr { cursor: pointer; }
 .gs-list tbody tr:hover { background: color-mix(in srgb, var(--gs-text) 7%, transparent); }
@@ -219,25 +220,26 @@
 .gs-btn[aria-pressed="true"] { background: var(--gs-highlight); color: var(--gs-accent); }
 
 /* Let the browser handle thumb sizing, dragging, paging and keyboard input. */
-.gs .gs-dialog__body { scrollbar-color: #4d4d4d #101010; }
+.gs :is(.gs-dialog__body, .gs-list) { scrollbar-color: #4d4d4d #101010; }
 @supports selector(::-webkit-scrollbar) {
-  .gs .gs-dialog__body { scrollbar-color: auto; }
-  .gs-dialog__body::-webkit-scrollbar { width: 1.5rem; }
-  .gs-dialog__body::-webkit-scrollbar-track { background: #101010; }
-  .gs-dialog__body::-webkit-scrollbar-thumb {
+  .gs :is(.gs-dialog__body, .gs-list) { scrollbar-color: auto; }
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar { width: 1.5rem; }
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-corner,
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-track { background: #101010; }
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-thumb {
     border: 2px solid #262626; min-height: 1.5rem;
     background: repeating-linear-gradient(#262626 0 1px, transparent 1px 3px) center / 0.875rem 7px no-repeat, #4d4d4d;
   }
-  .gs-dialog__body::-webkit-scrollbar-thumb:hover { background-color: #666; }
-  .gs-dialog__body::-webkit-scrollbar-button { display: none; }
-  .gs-dialog__body::-webkit-scrollbar-button:vertical:start:decrement,
-  .gs-dialog__body::-webkit-scrollbar-button:vertical:end:increment {
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-thumb:hover { background-color: #666; }
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-button { display: none; }
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-button:vertical:start:decrement,
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-button:vertical:end:increment {
     display: block; height: 1.5rem; background: #101010 center / 100% 100% no-repeat;
   }
-  .gs-dialog__body::-webkit-scrollbar-button:vertical:start:decrement {
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-button:vertical:start:decrement {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234d4d4d' stroke='%23262626' stroke-width='2' d='M2 22V12L12 2l10 10v10H2ZM2 18 12 8l10 10'/%3E%3C/svg%3E");
   }
-  .gs-dialog__body::-webkit-scrollbar-button:vertical:end:increment {
+  :is(.gs-dialog__body, .gs-list)::-webkit-scrollbar-button:vertical:end:increment {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234d4d4d' stroke='%23262626' stroke-width='2' d='M2 2v10l10 10 10-10V2H2ZM2 6l10 10L22 6'/%3E%3C/svg%3E");
   }
 }

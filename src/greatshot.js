@@ -27,18 +27,17 @@ function cycle(el) {
 
 /* <input type="checkbox" data-gs-tri="0">  0 = off, 1 = on, 2 = excluded */
 function tri(el) {
-  let state = Number(el.dataset.gsTri) || 0;
-  const paint = () => {
+  const paint = (state) => {
     el.checked = state === 1;
     el.indeterminate = state === 2;
     el.dataset.gsTri = state;
   };
   stepper(el, (by) => {
-    state = (state + by + 3) % 3;
+    const state = (Number(el.dataset.gsTri) + by + 3) % 3;
     // The browser restores the box after a click handler, so paint afterwards.
-    setTimeout(() => { paint(); emit(el, state); });
+    setTimeout(() => { paint(state); emit(el, state); });
   });
-  paint();
+  paint(Number(el.dataset.gsTri) || 0);
 }
 
 /* <button data-gs-bind="KeyW|ArrowUp"></button>: up to two keys per action. */
@@ -97,7 +96,7 @@ document.addEventListener("keyup", (e) => {
    Double click or Enter fires gs-activate. Header buttons sort. */
 function list(el) {
   const body = el.querySelector("tbody");
-  const rows = () => [...body.rows];
+  const rows = () => [...body.rows].filter(row => !row.hidden);
   const select = (row) => {
     rows().forEach((r) => {
       r.setAttribute("aria-selected", r === row);
@@ -111,7 +110,8 @@ function list(el) {
     if (row) select(row);
   });
   body.addEventListener("keydown", (e) => {
-    const row = e.target.closest("tr");
+    if (!e.target.matches("tr")) return;
+    const row = e.target;
     if (e.key === "Enter") return activate(row);
     const all = rows();
     const page = Math.max(1, Math.floor((el.clientHeight - el.querySelector("thead").offsetHeight) / row.offsetHeight));
@@ -124,15 +124,19 @@ function list(el) {
   });
   const activate = (row) => row && el.dispatchEvent(new CustomEvent("gs-activate", {
     bubbles: true, detail: { value: row.dataset.value ?? row.cells[0].textContent } }));
-  body.addEventListener("dblclick", (e) => activate(e.target.closest("tr")));
+  body.addEventListener("dblclick", (e) => {
+    if (!e.target.closest("input, button, a")) activate(e.target.closest("tr"));
+  });
   el.querySelectorAll("th button").forEach((button) => {
     button.addEventListener("click", () => {
       const th = button.closest("th");
       const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
       el.querySelectorAll("th").forEach((h) => h.removeAttribute("aria-sort"));
       th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+      body.querySelectorAll("td.is-sorted").forEach(cell => cell.classList.remove("is-sorted"));
+      for (const row of body.rows) row.cells[th.cellIndex].classList.add("is-sorted");
       const text = (r) => r.cells[th.cellIndex].textContent;
-      body.append(...rows().sort((a, b) =>
+      body.append(...[...body.rows].sort((a, b) =>
         dir * text(a).localeCompare(text(b), undefined, { numeric: true })));
     });
   });

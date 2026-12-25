@@ -34,6 +34,17 @@ Lists support arrows, Home, End and Page Up/Down; double click or Enter fires
 `gs-activate`. Script widgets fire a bubbling `gs-change` event with `detail.value`.
 Colours and sizes are `--gs-*` variables on `:root`.
 
+Sorting highlights the header and column. Add `gs-list--sort-arrows` to the
+`gs-list` wrapper to show ↑ or ↓ next to the sorted heading. The script sets
+`aria-sort` in either mode.
+
+## Server browser demo
+
+The example uses simulated server data in `demo/browser.js` and page-specific
+styles in `demo/browser.css`. Click the Source value to cycle through Local,
+Internet and Favorites without clearing filters. Right-click cycles backwards.
+The three source buttons reset filters. Favorites last until the page reloads.
+
 ## Tooltips
 
 Add `.gs-tooltip` to a settings row or wrap a control in a span. Link the

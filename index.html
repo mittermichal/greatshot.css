@@ -17,12 +17,10 @@
   .github svg { width: 1.25rem; height: 1.25rem; }
   h1 { margin: 0; font: 900 clamp(1.7rem, 9vw, 2.2rem)/1.1 var(--gs-font); text-transform: uppercase; color: var(--gs-accent); } header p { margin: 0.3rem 0 0; color: var(--gs-accent); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 1rem; align-items: start; }
-  #status { margin: 0 0 0.75rem; }
   .gs-row:has(.sensitivity) { grid-template-columns: max(var(--gs-label), 12ch) minmax(0, 1fr); }
   .sensitivity { display: flex; align-items: center; gap: 0.5rem; }
   .sensitivity output { min-width: 4ch; color: var(--gs-accent); }
   .loading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-  .filters { margin: 0.75rem 0; }
   #server-info dl { display: grid; grid-template-columns: 39% 1fr; margin: 0 0 1.2em; overflow-wrap: anywhere; }
   #server-info dd { margin: 0; }
   #server-info table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -36,6 +34,7 @@
     #server-info .gs-btn:not(.gs-dialog__close) { font-size: 0.875rem; }
   }
 </style>
+<link rel="stylesheet" href="/demo/browser.css">
 </head>
 <body class="gs">
 <main>
@@ -53,7 +52,7 @@
     </div>
   </header>
 
-  <section class="gs-window">
+  <section class="gs-window" id="settings">
     <h2 class="gs-window__title">Settings</h2>
     <div class="cols">
       <fieldset class="gs-group" data-gs-fields><legend class="gs-group__title">Player</legend>
@@ -104,24 +103,97 @@
     </div>
   </section>
 
-  <section class="gs-window">
-    <h2 class="gs-window__title">Find a server</h2>
-    <div class="gs-list" tabindex="-1"><table>
-      <thead><tr><th style="width:40%"><button>Server</button></th><th><button>Map</button></th><th><button>Players</button></th><th><button>Ping</button></th></tr></thead>
-      <tbody>
-        <tr aria-selected="true"><td>Night Shift</td><td>Quarry Road</td><td>18/24</td><td>31</td></tr>
-        <tr aria-selected="false"><td>Sunday Regulars</td><td>Salt Harbour</td><td>9/20</td><td>44</td></tr>
-        <tr aria-selected="false"><td>Beginners Welcome</td><td>Mill Bridge</td><td>12/32</td><td>58</td></tr>
-        <tr aria-selected="false"><td>Six a Side</td><td>Signal Hill</td><td>11/12</td><td>102</td></tr>
-      </tbody></table></div>
-    <div class="filters">
-      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="0">Full</label>
-      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="1">Friendly fire</label>
-      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="2">Bots</label>
+  <section class="gs-window browser" aria-label="Find a server">
+    <div class="browser-filters">
+      <div class="browser-title">
+        <h2>Filters</h2><button class="gs-btn" id="reset-filters">Reset</button>
+      </div>
+      <div class="sources">
+        <button class="gs-btn" aria-pressed="true">Internet</button>
+        <button class="gs-btn" aria-pressed="false">Favorites</button>
+        <button class="gs-btn" aria-pressed="false">Local</button>
+      </div>
+      <div class="filter-options">
+        <div>
+          <div class="gs-tooltip"><span id="source-label">Source:</span>
+            <button class="gs-value" id="source" aria-labelledby="source-label source" aria-describedby="source-tip" data-gs-cycle="Local|Internet|Favorites">Internet</button>
+            <span role="tooltip" id="source-tip">Cycle sources without resetting filters. Right-click to go back.</span>
+          </div>
+          <div><span id="type-label">Game type:</span>
+            <button class="gs-value" id="game-type" aria-labelledby="type-label game-type" data-gs-cycle="All|Objective|Stopwatch|Campaign|LMS|Map Voting">All</button>
+          </div>
+          <div><span id="mod-label">Mod:</span>
+            <button class="gs-value" id="mod" aria-labelledby="mod-label mod" data-gs-cycle="All|Legacy|ETPub|Jaymod|NoQuarter|N!tmod|silEnT|True Combat|ETNam|ETrun|ETJump|TJMod|Original|Other">All</button>
+          </div>
+          <label>Map: <input class="gs-input" id="map-filter" type="search" maxlength="25"></label>
+        </div>
+        <div id="flags"></div>
+      </div>
     </div>
-    <p id="status" role="status">Double-click a server to join.</p>
-    <div class="gs-actions"><button class="gs-btn" id="show-join" aria-haspopup="dialog">Join</button><button class="gs-btn" id="show-info" aria-haspopup="dialog">Server info</button><button class="gs-btn">Refresh</button></div>
+    <div class="browser-results">
+      <div class="browser-title">
+        <h2>Server browser</h2>
+        <span id="server-count" aria-live="polite"></span>
+        <button class="gs-btn" id="refresh">Refresh</button>
+      </div>
+      <div class="gs-list" tabindex="-1"><table aria-label="Servers">
+        <colgroup><col style="width:38%"><col style="width:16%"><col style="width:14%"><col style="width:8%"><col style="width:7%"><col style="width:12%"><col style="width:5%"></colgroup>
+        <thead><tr>
+          <th><button>Server name</button></th><th><button>Map name</button></th>
+          <th><button title="Humans (+bots) / capacity + private slots">#Players</button></th>
+          <th><button>Type</button></th><th><button title="Color shows server load">Ping</button></th>
+          <th>Filters</th><th>Fav</th>
+        </tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td>Night Shift</td><td>Quarry Road</td><td>18/24</td><td>SW</td><td>31</td></tr>
+          <tr aria-selected="false"><td>Sunday Regulars</td><td>Salt Harbour</td><td>9/20</td><td>MpVote</td><td>44</td></tr>
+          <tr aria-selected="false"><td>Beginners Welcome</td><td>Mill Bridge</td><td>12/32</td><td>Cmpgn</td><td>58</td></tr>
+          <tr aria-selected="false"><td>Six a Side</td><td>Signal Hill</td><td>11/12</td><td>Obj</td><td>102</td></tr>
+          <tr aria-selected="false"><td>Old Guard</td><td>Rail Depot</td><td>16/16</td><td>MpVote</td><td>27</td></tr>
+          <tr aria-selected="false"><td>Last Stand</td><td>River Bend</td><td>7/24</td><td>SW</td><td>66</td></tr>
+          <tr aria-selected="false"><td>Northern Lights</td><td>Frost Line</td><td>15/20</td><td>MpVote</td><td>49</td></tr>
+          <tr aria-selected="false"><td>Objective Only</td><td>Old Town</td><td>14/24</td><td>Cmpgn</td><td>36</td></tr>
+          <tr aria-selected="false"><td>Quiet Sector</td><td>Mill Bridge</td><td>3/12</td><td>Obj</td><td>85</td></tr>
+          <tr aria-selected="false"><td>Friday Frag Night</td><td>Hill 42</td><td>17/18</td><td>MpVote</td><td>52</td></tr>
+          <tr aria-selected="false"><td>Harbour Patrol</td><td>Salt Harbour</td><td>10/16</td><td>SW</td><td>39</td></tr>
+          <tr aria-selected="false"><td>After Hours</td><td>Night Train</td><td>8/20</td><td>MpVote</td><td>94</td></tr>
+          <tr aria-selected="false"><td>Bridge Crew</td><td>Stone Crossing</td><td>6/12</td><td>Cmpgn</td><td>71</td></tr>
+          <tr aria-selected="false"><td>The Bunker</td><td>Ridge Road</td><td>13/24</td><td>Obj</td><td>62</td></tr>
+          <tr aria-selected="false"><td>Public Scrims</td><td>Signal Hill</td><td>12/12</td><td>MpVote</td><td>42</td></tr>
+          <tr aria-selected="false"><td>Open Range</td><td>Quarry Road</td><td>4/16</td><td>SW</td><td>119</td></tr>
+          <tr aria-selected="false"><td>Iron Division</td><td>Steel Works</td><td>16/24</td><td>MpVote</td><td>56</td></tr>
+          <tr aria-selected="false"><td>Dawn Raiders</td><td>East Gate</td><td>11/16</td><td>Cmpgn</td><td>83</td></tr>
+          <tr aria-selected="false"><td>Coastal Watch</td><td>Lighthouse</td><td>9/24</td><td>Obj</td><td>73</td></tr>
+          <tr aria-selected="false"><td>No Quarter</td><td>Old Town</td><td>15/32</td><td>MpVote</td><td>47</td></tr>
+          <tr aria-selected="false"><td>Supply Line</td><td>Rail Depot</td><td>5/12</td><td>SW</td><td>96</td></tr>
+          <tr aria-selected="false"><td>Weekend Warriors</td><td>River Bend</td><td>17/24</td><td>MpVote</td><td>68</td></tr>
+          <tr aria-selected="false"><td>Dust Bowl</td><td>Dry Creek</td><td>2/16</td><td>Cmpgn</td><td>128</td></tr>
+          <tr aria-selected="false"><td>Final Push</td><td>Ridge Road</td><td>8/12</td><td>LMS</td><td>77</td></tr>
+        </tbody>
+      </table>
+      <p id="no-servers" hidden>No matching servers.</p>
+      </div>
+      <div class="browser-actions">
+        <button class="gs-btn" id="refresh-list">Refresh list</button>
+        <button class="gs-btn" id="connect-ip">Connect to IP</button>
+        <button class="gs-btn" id="show-info" aria-haspopup="dialog">Server info</button>
+        <button class="gs-btn" id="delete-favs" disabled>Delete favs</button>
+      </div>
+    </div>
+    <div class="browser-footer">
+      <a class="gs-btn" href="#settings">Back</a>
+      <button class="gs-btn" id="show-join" aria-haspopup="dialog">Join server</button>
+    </div>
+    <p id="status" role="status"></p>
   </section>
+
+  <dialog class="gs-dialog" id="connect" aria-labelledby="connect-title">
+    <form method="dialog" class="gs-window">
+      <h2 class="gs-window__title" id="connect-title">Connect to IP</h2>
+      <p><label>Address <input class="gs-input" name="address" placeholder="localhost:27960" required autofocus></label></p>
+      <div class="gs-actions"><button class="gs-btn" value="connect">Connect</button><button class="gs-btn" formnovalidate>Back</button></div>
+    </form>
+  </dialog>
 
   <section class="gs-window">
     <h2 class="gs-window__title">Other parts</h2>
@@ -164,23 +236,23 @@
           <dt>Address</dt><dd id="server-address"></dd>
           <dt>Version</dt><dd>ET Legacy v2.86.0</dd>
           <dt>Protocol</dt><dd>84</dd>
-          <dt>Game name</dt><dd>legacy</dd>
-          <dt>Game type</dt><dd>Stopwatch</dd>
+          <dt>Game name</dt><dd id="server-mod"></dd>
+          <dt>Game type</dt><dd id="server-type"></dd>
           <dt>Map</dt><dd id="server-map"></dd>
           <dt>Time limit</dt><dd>20</dd>
           <dt>Players</dt><dd id="server-players"></dd>
-          <dt>Mod version</dt><dd>v2.86.0</dd>
-          <dt>Mod URL</dt><dd>www.etlegacy.com</dd>
+          <dt>Mod version</dt><dd id="mod-version"></dd>
+          <dt>Mod URL</dt><dd id="mod-url"></dd>
           <dt>g_fieldopsChargeTime</dt><dd>0</dd>
           <dt>g_engineerChargeTime</dt><dd>0</dd>
           <dt>g_medicChargeTime</dt><dd>0</dd>
           <dt>g_bluelimbotime</dt><dd>20000</dd>
           <dt>g_redlimbotime</dt><dd>30000</dd>
-          <dt>g_balancedteams</dt><dd>0</dd>
+          <dt>g_balancedteams</dt><dd id="server-balance"></dd>
           <dt>g_oss</dt><dd>2015</dd>
           <dt>g_voteFlags</dt><dd>0</dd>
           <dt>g_minGameClients</dt><dd>8</dd>
-          <dt>g_needpass</dt><dd>0</dd>
+          <dt>g_needpass</dt><dd id="server-password"></dd>
           <dt>sv_maxPing</dt><dd>0</dd>
           <dt>sv_maxclients</dt><dd id="server-capacity"></dd>
           <dt>sv_floodProtect</dt><dd>1</dd>
@@ -206,7 +278,7 @@
     <div class="gs-actions"><button class="gs-btn">Restore</button><button class="gs-btn">Cancel</button></div>
   </form></dialog>
 </main>
-<script type="module" src="/src/greatshot.js"></script>
+<script type="module" src="/demo/browser.js"></script>
 <script type="module">
   import { init } from "/src/greatshot.js";
   const sensitivity = document.getElementById("sens");
@@ -241,59 +313,6 @@
     advance();
   };
   team.onchange = () => { document.body.dataset.team = team.value; };
-  document.addEventListener("gs-activate", (e) => { document.getElementById("status").textContent = `Joining ${e.detail.value}`; });
-  const joinDialog = document.getElementById("join-server");
-  document.getElementById("show-join").onclick = () => {
-    const row = document.querySelector('.gs-list tbody [aria-selected="true"]');
-    const name = row.cells[0].textContent;
-    document.getElementById("join-message").textContent = `Join ${name} on ${row.cells[1].textContent}?`;
-    joinDialog.returnValue = "";
-    joinDialog.onclose = () => {
-      if (joinDialog.returnValue === "join") document.getElementById("status").textContent = `Joining ${name}`;
-    };
-    joinDialog.showModal();
-  };
-  const info = document.getElementById("server-info");
-  const favorite = document.getElementById("favorite");
-  const favorites = new Set();
-  const names = ["Rook", "Marmot", "Ember", "Rye", "Bramble", "Ash", "Nightjar", "Quartz",
-    "Kestrel", "Reed", "Pine", "Finch", "Radar", "Moss", "Piper", "Birch", "Swift", "Wren"];
-
-  // Simulate the server status response for the selected demo row.
-  function refreshInfo() {
-    const row = document.querySelector('.gs-list tbody [aria-selected="true"]');
-    const [name, map, slots, ping] = [...row.cells].map(cell => cell.textContent);
-    const [players, capacity] = slots.split("/");
-    const address = name.toLowerCase().replaceAll(" ", "-") + ".example:27960";
-    for (const [key, value] of Object.entries({ name, address, map, players, capacity })) {
-      document.getElementById("server-" + key).textContent = value;
-    }
-    const roster = info.querySelector("tbody");
-    roster.replaceChildren();
-    names.slice(0, Number(players)).forEach((player, i) => {
-      const tr = roster.insertRow();
-      const latency = Number(ping) + Math.floor(Math.random() * 20);
-      for (const value of [i, 80 - i * 4, latency, player]) tr.insertCell().textContent = value;
-    });
-    favorite.setAttribute("aria-pressed", favorites.has(name));
-  }
-  document.getElementById("show-info").onclick = () => {
-    refreshInfo();
-    info.showModal();
-    info.querySelector(".gs-dialog__body").scrollTop = 0;
-  };
-  document.getElementById("info-refresh").onclick = () => {
-    refreshInfo();
-    const button = document.getElementById("info-refresh");
-    button.textContent = "Updated";
-    setTimeout(() => { button.textContent = "Refresh"; }, 900);
-  };
-  favorite.onclick = () => {
-    const name = document.getElementById("server-name").textContent;
-    if (favorites.has(name)) favorites.delete(name);
-    else favorites.add(name);
-    favorite.setAttribute("aria-pressed", favorites.has(name));
-  };
   open_.onclick = () => {
     const old = document.getElementById("count"), fresh = old.cloneNode();
     fresh.dataset.gsCountdown = 15;
