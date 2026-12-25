@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>greatshot.css</title>
-<link rel="stylesheet" href="/src/greatshot.css">
+<link rel="stylesheet" href="./src/greatshot.css">
 <style>
   main { max-width: 61rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
@@ -34,7 +34,7 @@
     #server-info .gs-btn:not(.gs-dialog__close) { font-size: 0.875rem; }
   }
 </style>
-<link rel="stylesheet" href="/demo/browser.css">
+<link rel="stylesheet" href="./demo/browser.css">
 </head>
 <body class="gs">
 <main>
@@ -354,9 +354,9 @@
     <div class="gs-actions"><button class="gs-btn">Restore</button><button class="gs-btn">Cancel</button></div>
   </form></dialog>
 </main>
-<script type="module" src="/demo/browser.js"></script>
+<script type="module" src="./demo/browser.js"></script>
 <script type="module">
-  import { init } from "/src/greatshot.js";
+  import { init } from "./src/greatshot.js";
   const sensitivity = document.getElementById("sens");
   const showSensitivity = () => { document.getElementById("sens-value").value = sensitivity.value; };
   sensitivity.addEventListener("input", showSensitivity);
