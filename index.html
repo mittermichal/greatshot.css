@@ -9,53 +9,95 @@
 <style>
   main { max-width: 61rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+  .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+  .header-actions .gs-option { white-space: nowrap; margin: 0; }
+  .header-actions .github { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; }
+  .github svg { width: 1.25rem; height: 1.25rem; }
   h1 { margin: 0; font: 900 clamp(1.7rem, 9vw, 2.2rem)/1.1 var(--gs-font); text-transform: uppercase; color: var(--gs-accent); } header p { margin: 0.3rem 0 0; color: var(--gs-accent); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 1rem; align-items: start; }
-  @media (max-width: 32rem) { .gs-actions .gs-tooltip > [role="tooltip"] { left: auto; right: 0; max-width: 10rem; } }
   #status { margin: 0 0 0.75rem; }
   .gs-row:has(.sensitivity) { grid-template-columns: max(var(--gs-label), 12ch) minmax(0, 1fr); }
   .sensitivity { display: flex; align-items: center; gap: 0.5rem; }
   .sensitivity output { min-width: 4ch; color: var(--gs-accent); }
+  .loading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .filters { margin: 0.75rem 0; }
+  #server-info dl { display: grid; grid-template-columns: 39% 1fr; margin: 0 0 1.2em; overflow-wrap: anywhere; }
+  #server-info dd { margin: 0; }
+  #server-info table { width: 100%; border-collapse: collapse; text-align: left; }
+  #server-info :is(th, td) { padding: 0; text-align: left; }
+  #server-info th:last-child { width: 61%; }
+  #server-info #favorite { flex-grow: 2; }
+  @media (max-width: 34rem) {
+    #server-info dl { grid-template-columns: 1fr; }
+    #server-info dd { margin: 0 0 0.4em 1em; color: var(--gs-accent); }
+    #server-info th:last-child { width: auto; }
+    #server-info .gs-btn:not(.gs-dialog__close) { font-size: 0.875rem; }
+  }
 </style>
 </head>
 <body class="gs">
 <main>
   <header>
     <div><h1>greatshot.css</h1><p>Dense, keyboard-friendly game menus for the web.</p></div>
-    <label class="gs-option" style="white-space:nowrap;margin:0">Team colours
-      <select class="gs-select" id="team"><option value="">Neutral</option><option value="north">North</option><option value="south">South</option></select>
-    </label>
+    <div class="header-actions">
+      <label class="gs-option">Team colours
+        <select class="gs-select" id="team"><option value="">Neutral</option><option value="allies">Allies</option><option value="axis">Axis</option></select>
+      </label>
+      <a class="gs-btn github" href="https://github.com/mittermichal/greatshot.css" aria-label="View greatshot.css on GitHub" title="View greatshot.css on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+    </div>
   </header>
 
   <section class="gs-window">
     <h2 class="gs-window__title">Settings</h2>
     <div class="cols">
       <fieldset class="gs-group" data-gs-fields><legend class="gs-group__title">Player</legend>
-        <div class="gs-row"><label for="name">Callsign</label><input class="gs-input" id="name" value="Marmot"></div>
-        <div class="gs-row"><label for="fov">Field of view</label><input class="gs-input" id="fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95"></div>
-        <div class="gs-row"><span id="l-auto">Automatic reload</span><button class="gs-value" id="auto" aria-labelledby="l-auto auto" data-gs-cycle="Yes|No">Yes</button></div>
-        <div class="gs-row"><span id="l-det">Scenery detail</span><button class="gs-value" id="det" aria-labelledby="l-det det" data-gs-cycle="Low|Medium|High">Medium</button></div>
-        <div class="gs-row"><label for="hit">Hit sounds</label><input class="gs-check" id="hit" type="checkbox" checked></div>
+        <div class="gs-row gs-tooltip"><label for="name">Callsign</label><input class="gs-input" id="name" aria-describedby="tip-name" value="Marmot">
+          <span role="tooltip" id="tip-name">Choose the name shown to other players. <code>cvar: name</code></span>
+        </div>
+        <div class="gs-row gs-tooltip"><label for="fov">Field of view</label><input class="gs-input" id="fov" aria-describedby="tip-fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95">
+          <span role="tooltip" id="tip-fov">Set field of view. <code>cvar: cg_fov</code></span>
+        </div>
+        <div class="gs-row gs-tooltip"><span id="l-auto">Automatic reload</span><button class="gs-value" id="auto" aria-describedby="tip-auto" aria-labelledby="l-auto auto" data-gs-cycle="Yes|No">Yes</button>
+          <span role="tooltip" id="tip-auto">Reload when the clip runs out. <code>cvar: cg_autoReload</code></span>
+        </div>
+        <div class="gs-row gs-tooltip"><span id="l-det">Scenery detail</span><button class="gs-value" id="det" aria-describedby="tip-det" aria-labelledby="l-det det" data-gs-cycle="Low|Medium|High">Medium</button>
+          <span role="tooltip" id="tip-det">Right-click to cycle backwards.</span>
+        </div>
+        <div class="gs-row gs-tooltip"><label for="hit">Hit sounds</label><input class="gs-check" id="hit" aria-describedby="tip-hit" type="checkbox" checked>
+          <span role="tooltip" id="tip-hit">Play a sound when you hit a target.</span>
+        </div>
       </fieldset>
       <fieldset class="gs-group"><legend class="gs-group__title">Controls</legend>
-        <div class="gs-row"><span id="l-fwd">Move forward</span><button class="gs-value" id="fwd" aria-labelledby="l-fwd fwd" data-gs-bind="KeyW|ArrowUp"></button></div>
-        <div class="gs-row"><span id="l-crouch">Crouch</span><button class="gs-value" id="crouch" aria-labelledby="l-crouch crouch" data-gs-bind="KeyC"></button></div>
-        <div class="gs-row"><span id="l-map">Open map</span><button class="gs-value" id="map" aria-labelledby="l-map map" data-gs-bind=""></button></div>
-        <div class="gs-row">
+        <div class="gs-row gs-tooltip"><span id="l-fwd">Move forward</span><button class="gs-value" id="fwd" aria-describedby="tip-fwd" aria-labelledby="l-fwd fwd" data-gs-bind="KeyW|ArrowUp"></button>
+          <span role="tooltip" id="tip-fwd"><code>cmd: +forward</code></span>
+        </div>
+        <div class="gs-row gs-tooltip"><span id="l-crouch">Crouch</span><button class="gs-value" id="crouch" aria-describedby="tip-crouch" aria-labelledby="l-crouch crouch" data-gs-bind="KeyC"></button>
+          <span role="tooltip" id="tip-crouch"><code>cmd: +movedown</code></span>
+        </div>
+        <div class="gs-row gs-tooltip"><span id="l-map">Open map</span><button class="gs-value" id="map" aria-describedby="tip-map" aria-labelledby="l-map map" data-gs-bind=""></button>
+          <span role="tooltip" id="tip-map"><code>cmd: +mapexpand</code></span>
+        </div>
+        <div class="gs-row gs-tooltip">
           <label for="sens">Sensitivity:</label>
           <div class="sensitivity">
-            <input class="gs-slider" id="sens" type="range" min="1" max="30" step="0.1" value="5" aria-describedby="sens-default">
+            <input class="gs-slider" id="sens" type="range" min="1" max="30" step="0.1" value="5" aria-describedby="sens-default tip-sens">
             <output for="sens" id="sens-value">5</output>
             <span hidden id="sens-default">Default 5</span>
           </div>
+          <span role="tooltip" id="tip-sens">Set mouse sensitivity. <code>cvar: sensitivity</code></span>
         </div>
-        <div class="gs-row"><label for="screen">Screen mode</label><select class="gs-select" id="screen" data-gs-combo><option>Window</option><option>Borderless</option><option selected>Full screen</option></select></div>
+        <div class="gs-row gs-tooltip"><label for="screen">Screen mode</label><select class="gs-select" id="screen" aria-describedby="tip-screen" data-gs-combo><option>Window</option><option>Borderless</option><option selected>Full screen</option></select>
+          <span role="tooltip" id="tip-screen">Set display mode.</span>
+        </div>
       </fieldset>
     </div>
     <div class="gs-actions">
       <button class="gs-btn" id="open_">Restore defaults</button>
-      <span class="gs-tooltip"><button class="gs-btn">Save</button><span role="tooltip">Applies on the next map</span></span>
+      <span class="gs-tooltip"><button class="gs-btn" aria-describedby="tip-save">Save</button><span role="tooltip" id="tip-save">Applies on the next map</span></span>
       <button class="gs-btn" disabled>Undo</button>
     </div>
   </section>
@@ -76,18 +118,86 @@
       <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="2">Bots</label>
     </div>
     <p id="status" role="status">Double-click a server to join.</p>
-    <div class="gs-actions"><button class="gs-btn">Join</button><button class="gs-btn">Refresh</button></div>
+    <div class="gs-actions"><button class="gs-btn" id="show-join" aria-haspopup="dialog">Join</button><button class="gs-btn" id="show-info" aria-haspopup="dialog">Server info</button><button class="gs-btn">Refresh</button></div>
   </section>
 
   <section class="gs-window">
     <h2 class="gs-window__title">Other parts</h2>
     <div class="gs-tabs">
-      <input type="radio" name="t" id="t1" checked><label for="t1">Download</label>
-      <section><p id="dl">Fetching Salt Harbour, 65%</p><div class="gs-progress" role="progressbar" aria-labelledby="dl" aria-valuenow="65" style="--value:65%"><span></span></div></section>
+      <input type="radio" name="t" id="t1" checked><label for="t1">Loading</label>
+      <section>
+        <div class="loading">
+          <div class="gs-progress" id="loading" role="progressbar" aria-label="Loading Salt Harbour"
+               aria-valuenow="55" aria-valuetext="weapons, 55%" style="--value:55%"><span>- weapons -</span></div>
+          <button type="button" class="gs-btn" id="replay">Replay loading</button>
+        </div>
+      </section>
       <input type="radio" name="t" id="t2"><label for="t2">Join as</label>
       <section><label class="gs-option"><input class="gs-radio" type="radio" name="r" checked>Player</label><label class="gs-option"><input class="gs-radio" type="radio" name="r">Spectator</label></section>
     </div>
   </section>
+
+  <dialog class="gs-dialog" id="join-server" aria-labelledby="join-title" aria-describedby="join-message">
+    <form method="dialog" class="gs-window">
+      <h2 class="gs-window__title" id="join-title">
+        <svg class="gs-window__icon" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M0 1h14v5H0z M2 3h6v1H2z M10 2h2v2h-2z
+                                       M0 8h14v5H0z M2 10h6v1H2z M10 9h2v2h-2z"/>
+        </svg>Join server
+      </h2>
+      <p id="join-message"></p>
+      <div class="gs-actions">
+        <button class="gs-btn" value="join">Join</button>
+        <button class="gs-btn" value="cancel" autofocus>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="gs-dialog" id="server-info" aria-labelledby="info-title">
+    <form method="dialog" class="gs-window">
+      <h2 class="gs-window__title" id="info-title">Server info</h2>
+      <div class="gs-dialog__body" tabindex="0" autofocus role="region" aria-label="Server settings and players">
+        <dl>
+          <dt>Name</dt><dd id="server-name"></dd>
+          <dt>Address</dt><dd id="server-address"></dd>
+          <dt>Version</dt><dd>ET Legacy v2.86.0</dd>
+          <dt>Protocol</dt><dd>84</dd>
+          <dt>Game name</dt><dd>legacy</dd>
+          <dt>Game type</dt><dd>Stopwatch</dd>
+          <dt>Map</dt><dd id="server-map"></dd>
+          <dt>Time limit</dt><dd>20</dd>
+          <dt>Players</dt><dd id="server-players"></dd>
+          <dt>Mod version</dt><dd>v2.86.0</dd>
+          <dt>Mod URL</dt><dd>www.etlegacy.com</dd>
+          <dt>g_fieldopsChargeTime</dt><dd>0</dd>
+          <dt>g_engineerChargeTime</dt><dd>0</dd>
+          <dt>g_medicChargeTime</dt><dd>0</dd>
+          <dt>g_bluelimbotime</dt><dd>20000</dd>
+          <dt>g_redlimbotime</dt><dd>30000</dd>
+          <dt>g_balancedteams</dt><dd>0</dd>
+          <dt>g_oss</dt><dd>2015</dd>
+          <dt>g_voteFlags</dt><dd>0</dd>
+          <dt>g_minGameClients</dt><dd>8</dd>
+          <dt>g_needpass</dt><dd>0</dd>
+          <dt>sv_maxPing</dt><dd>0</dd>
+          <dt>sv_maxclients</dt><dd id="server-capacity"></dd>
+          <dt>sv_floodProtect</dt><dd>1</dd>
+          <dt>sv_pure</dt><dd>1</dd>
+          <dt>sv_minRate</dt><dd>0</dd>
+          <dt>sv_maxRate</dt><dd>45000</dd>
+        </dl>
+        <table aria-label="Players">
+          <thead><tr><th>num</th><th>score</th><th>ping</th><th>name</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="gs-actions">
+        <button class="gs-btn">Back</button>
+        <button type="button" class="gs-btn" id="info-refresh">Refresh</button>
+        <button type="button" class="gs-btn" id="favorite" aria-pressed="false">Favorite</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog class="gs-dialog" id="dialog" aria-labelledby="dt"><form method="dialog" class="gs-window">
     <h2 class="gs-window__title" id="dt">Restore defaults?</h2><p>Your controls and player settings will be reset. Closing in <span class="gs-countdown" id="count">15</span> seconds.</p>
@@ -101,8 +211,87 @@
   const showSensitivity = () => { document.getElementById("sens-value").value = sensitivity.value; };
   sensitivity.addEventListener("input", showSensitivity);
   showSensitivity();
+  // CG_Init and CG_RegisterGraphics order, with simulated progress for the demo.
+  const stages = [
+    "collision map", "sounds", "graphics", "Salt Harbour", "entities", "game media",
+    "textures", "models", "heads-up display", "weapons", "items", "inline models",
+    "server models", "particles", "classes", "game media", "flamechunks", "clients"
+  ];
+  const meter = document.getElementById("loading");
+  const replay = document.getElementById("replay");
+  replay.onclick = () => {
+    replay.disabled = true;
+    let index = 0;
+    function advance() {
+      const stage = stages[index] ?? "ready";
+      const percent = Math.round(100 * index / stages.length);
+      meter.style.setProperty("--value", percent + "%");
+      meter.setAttribute("aria-valuenow", percent);
+      meter.setAttribute("aria-valuetext", `${stage}, ${percent}%`);
+      meter.querySelector("span").textContent = `- ${stage} -`;
+      if (index < stages.length) {
+        index++;
+        setTimeout(advance, 550);
+      } else {
+        replay.disabled = false;
+      }
+    }
+    advance();
+  };
   team.onchange = () => { document.body.dataset.team = team.value; };
   document.addEventListener("gs-activate", (e) => { document.getElementById("status").textContent = `Joining ${e.detail.value}`; });
+  const joinDialog = document.getElementById("join-server");
+  document.getElementById("show-join").onclick = () => {
+    const row = document.querySelector('.gs-list tbody [aria-selected="true"]');
+    const name = row.cells[0].textContent;
+    document.getElementById("join-message").textContent = `Join ${name} on ${row.cells[1].textContent}?`;
+    joinDialog.returnValue = "";
+    joinDialog.onclose = () => {
+      if (joinDialog.returnValue === "join") document.getElementById("status").textContent = `Joining ${name}`;
+    };
+    joinDialog.showModal();
+  };
+  const info = document.getElementById("server-info");
+  const favorite = document.getElementById("favorite");
+  const favorites = new Set();
+  const names = ["Rook", "Marmot", "Ember", "Rye", "Bramble", "Ash", "Nightjar", "Quartz",
+    "Kestrel", "Reed", "Pine", "Finch", "Radar", "Moss", "Piper", "Birch", "Swift", "Wren"];
+
+  // Simulate the server status response for the selected demo row.
+  function refreshInfo() {
+    const row = document.querySelector('.gs-list tbody [aria-selected="true"]');
+    const [name, map, slots, ping] = [...row.cells].map(cell => cell.textContent);
+    const [players, capacity] = slots.split("/");
+    const address = name.toLowerCase().replaceAll(" ", "-") + ".example:27960";
+    for (const [key, value] of Object.entries({ name, address, map, players, capacity })) {
+      document.getElementById("server-" + key).textContent = value;
+    }
+    const roster = info.querySelector("tbody");
+    roster.replaceChildren();
+    names.slice(0, Number(players)).forEach((player, i) => {
+      const tr = roster.insertRow();
+      const latency = Number(ping) + Math.floor(Math.random() * 20);
+      for (const value of [i, 80 - i * 4, latency, player]) tr.insertCell().textContent = value;
+    });
+    favorite.setAttribute("aria-pressed", favorites.has(name));
+  }
+  document.getElementById("show-info").onclick = () => {
+    refreshInfo();
+    info.showModal();
+    info.querySelector(".gs-dialog__body").scrollTop = 0;
+  };
+  document.getElementById("info-refresh").onclick = () => {
+    refreshInfo();
+    const button = document.getElementById("info-refresh");
+    button.textContent = "Updated";
+    setTimeout(() => { button.textContent = "Refresh"; }, 900);
+  };
+  favorite.onclick = () => {
+    const name = document.getElementById("server-name").textContent;
+    if (favorites.has(name)) favorites.delete(name);
+    else favorites.add(name);
+    favorite.setAttribute("aria-pressed", favorites.has(name));
+  };
   open_.onclick = () => {
     const old = document.getElementById("count"), fresh = old.cloneNode();
     fresh.dataset.gsCountdown = 15;

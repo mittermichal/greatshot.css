@@ -26,13 +26,65 @@ Keep `fonts/` next to `css/`. See `index.html` for markup of every component.
 | `data-gs-number` | digits and a decimal point only |
 | `data-gs-fields` | Up and Down move between the text fields inside |
 | `data-gs-countdown="15"` | counts down in seconds, then fires `gs-done` |
-| `data-team="north"` | switches the accent colours (`north`, `south`) |
+| `data-team="allies"` | switches the accent colours (`allies` for blue, `axis` for red) |
 
 For CSS-only sliders, set `--gs-default` to a percentage of the range.
 
 Lists support arrows, Home, End and Page Up/Down; double click or Enter fires
 `gs-activate`. Script widgets fire a bubbling `gs-change` event with `detail.value`.
 Colours and sizes are `--gs-*` variables on `:root`.
+
+## Tooltips
+
+Add `.gs-tooltip` to a settings row or wrap a control in a span. Link the
+control to the tooltip with `aria-describedby`. Use `<code>` for an optional
+command or variable hint.
+
+```html
+<span class="gs-tooltip">
+  <button class="gs-btn" aria-describedby="save-tip">Save</button>
+  <span role="tooltip" id="save-tip">Applies on the next map.</span>
+</span>
+```
+
+Hover or focus the control to show the tip. With the optional script and
+browser popover support, tips stay within the viewport, appear above the
+control when space is tight below, and dismiss on Escape.
+
+## Dialogs
+
+Open a native `<dialog class="gs-dialog">` with `showModal()`. The optional
+script adds a × button automatically. Add `data-gs-no-close` to the dialog
+to omit it. Back and Escape still work.
+
+Place `.gs-dialog__body` between the title and actions to scroll just the
+content. The icon is optional. Omit the SVG for a plain ET title, or use
+the same class on an image.
+
+```html
+<dialog class="gs-dialog" aria-labelledby="join-title" data-gs-no-close>
+  <form method="dialog" class="gs-window">
+    <h2 class="gs-window__title" id="join-title">
+      <svg class="gs-window__icon" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 1h14v5H0z M2 3h6v1H2z M10 2h2v2h-2z
+                                     M0 8h14v5H0z M2 10h6v1H2z M10 9h2v2h-2z"/>
+      </svg>Join server
+    </h2>
+    <div class="gs-dialog__body" tabindex="0" autofocus>Join Night Shift?</div>
+    <div class="gs-actions"><button class="gs-btn" value="join">Join</button><button class="gs-btn">Cancel</button></div>
+  </form>
+</dialog>
+```
+
+## Loading bar
+
+Set `--value` to the loaded percentage and keep `aria-valuenow` in sync. The
+optional span displays the current stage inside the bar.
+
+```html
+<div class="gs-progress" role="progressbar" aria-label="Loading" aria-valuenow="55"
+     aria-valuetext="weapons, 55%" style="--value:55%"><span>- weapons -</span></div>
+```
 
 ## Develop
 

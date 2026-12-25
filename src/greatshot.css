@@ -23,8 +23,8 @@
   --gs-font: "Arial Black", Arial, "Liberation Sans", sans-serif;
   --gs-mono: "Courier Prime", "Courier New", monospace;
 }
-[data-team="north"] { --gs-title: rgb(40 56 77 / 80%); --gs-highlight: rgb(84 125 169 / 45%); --gs-accent: #c1ddff; }
-[data-team="south"] { --gs-title: rgb(74 42 39 / 80%); --gs-highlight: rgb(168 86 76 / 45%); --gs-accent: #ffc9bf; }
+[data-team="allies"] { --gs-title: rgb(40 56 77 / 80%); --gs-highlight: rgb(84 125 169 / 45%); --gs-accent: #c1ddff; }
+[data-team="axis"] { --gs-title: rgb(74 42 39 / 80%); --gs-highlight: rgb(168 86 76 / 45%); --gs-accent: #ffc9bf; }
 
 .gs, .gs *, .gs *::before, .gs *::after { box-sizing: border-box; }
 .gs { margin: 0; background: var(--gs-bg); color: var(--gs-text); font: 700 0.9375rem/1.3 var(--gs-mono); }
@@ -136,9 +136,30 @@
 }
 .gs-slider:is(:hover, :focus-visible) { filter: brightness(1.25); }
 
-/* Progress */
-.gs-progress { height: 0.8rem; background: var(--gs-well); }
-.gs-progress > span { display: block; height: 100%; width: var(--value, 0%); background: repeating-linear-gradient(90deg, var(--gs-accent) 0 0.5rem, transparent 0.5rem 0.65rem); }
+/* ET: Legacy load panel, scaled from 144 x 20. Clip the fill beneath the stage. */
+.gs-progress {
+  --gs-loaded: clamp(0%, var(--value, 0%), 100%);
+  display: grid; width: 100%; max-width: 16.2rem; min-height: 2.25rem;
+  border: 1px solid #080806; background: linear-gradient(#58544c, #605f5a 35%, #63625c 70%, #5f5c57);
+  box-shadow: inset 0 0 4px #0005;
+}
+.gs-progress::before, .gs-progress > span { grid-area: 1 / 1; }
+.gs-progress::before {
+  content: ""; background: linear-gradient(#cac2ad, #d3d0c0 30%, #cfccb9 45%, #d5d1c3 70%, #cfcbba);
+  box-shadow: inset 0 0 5px #58452255;
+  clip-path: inset(0 calc(100% - var(--gs-loaded)) 0 0);
+}
+.gs-progress > span {
+  position: relative; align-self: center; text-align: center; padding: 0 0.25rem;
+  font: 700 1rem/1.2 var(--gs-mono); top: 0.0625em;
+  /* Keep the label legible on both sides of the fill. */
+  background: linear-gradient(to right, #262521 var(--gs-loaded), #fff var(--gs-loaded));
+  background-clip: text; color: transparent;
+}
+@media (forced-colors: active) {
+  .gs-progress::before { background: Highlight; forced-color-adjust: none; }
+  .gs-progress > span { color: CanvasText; background: Canvas; }
+}
 
 /* Tabs (radio driven, no script) */
 .gs-tabs { display: flex; flex-wrap: wrap; gap: 0 0.25rem; }
@@ -168,9 +189,73 @@
 /* Dialog and tooltip */
 .gs-dialog { width: min(26rem, calc(100% - 2rem)); padding: 0; border: 0; background: none; color: inherit; }
 .gs-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.gs-window__icon {
+  display: inline-block; width: 1em; height: 1em; margin-inline-end: 0.4em;
+  vertical-align: -0.12em; object-fit: contain;
+}
+.gs-dialog__close {
+  position: absolute; top: 2px; right: 2px; width: 1.5rem; height: 1.5rem;
+  padding: 0; font: 700 1.25rem/1 var(--gs-font);
+}
+.gs-dialog__close:focus-visible { outline-offset: -2px; }
+.gs-dialog:has(.gs-dialog__close) .gs-window__title { padding-right: 1.75rem; min-height: 1.5rem; }
+
+/* SUBWINDOWBLACK with a fixed title and actions around a scrolling list. */
+.gs-dialog:has(.gs-dialog__body) { width: min(36rem, calc(100% - 1rem)); max-height: calc(100dvh - 1rem); }
+.gs-dialog > .gs-window:has(> .gs-dialog__body) {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 2px 0.5rem 0.5rem;
+  max-height: min(29.8125rem, 100dvh - 1rem); background: rgb(0 0 0 / 85%);
+}
+.gs-dialog__body {
+  overflow: auto; overscroll-behavior: contain; line-height: 1.2;
+  padding-inline: 0.35rem; text-shadow: 1px 1px #000;
+}
+.gs-dialog__body:focus-visible { outline: 1px solid var(--gs-line); outline-offset: 1px; }
+.gs-window__title:has(+ .gs-dialog__body) {
+  margin: 0 calc(2px - 0.5rem); background: var(--gs-title);
+  font-size: 0.875rem; line-height: 1.3;
+}
+.gs-dialog__body + .gs-actions > .gs-btn { flex: 1; padding: 0.1rem 0.25rem; font-size: 1.15rem; }
+.gs-btn[aria-pressed="true"] { background: var(--gs-highlight); color: var(--gs-accent); }
+
+/* Let the browser handle thumb sizing, dragging, paging and keyboard input. */
+.gs .gs-dialog__body { scrollbar-color: #4d4d4d #101010; }
+@supports selector(::-webkit-scrollbar) {
+  .gs .gs-dialog__body { scrollbar-color: auto; }
+  .gs-dialog__body::-webkit-scrollbar { width: 1.5rem; }
+  .gs-dialog__body::-webkit-scrollbar-track { background: #101010; }
+  .gs-dialog__body::-webkit-scrollbar-thumb {
+    border: 2px solid #262626; min-height: 1.5rem;
+    background: repeating-linear-gradient(#262626 0 1px, transparent 1px 3px) center / 0.875rem 7px no-repeat, #4d4d4d;
+  }
+  .gs-dialog__body::-webkit-scrollbar-thumb:hover { background-color: #666; }
+  .gs-dialog__body::-webkit-scrollbar-button { display: none; }
+  .gs-dialog__body::-webkit-scrollbar-button:vertical:start:decrement,
+  .gs-dialog__body::-webkit-scrollbar-button:vertical:end:increment {
+    display: block; height: 1.5rem; background: #101010 center / 100% 100% no-repeat;
+  }
+  .gs-dialog__body::-webkit-scrollbar-button:vertical:start:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234d4d4d' stroke='%23262626' stroke-width='2' d='M2 22V12L12 2l10 10v10H2ZM2 18 12 8l10 10'/%3E%3C/svg%3E");
+  }
+  .gs-dialog__body::-webkit-scrollbar-button:vertical:end:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234d4d4d' stroke='%23262626' stroke-width='2' d='M2 2v10l10 10 10-10V2H2ZM2 6l10 10L22 6'/%3E%3C/svg%3E");
+  }
+}
+/* ET tooltips sit below the control, one third of the way across. */
 .gs-tooltip { position: relative; }
-.gs-tooltip > [role="tooltip"] { position: absolute; bottom: calc(100% + 0.4rem); left: 0; z-index: 2; width: max-content; max-width: 16rem; padding: 0.3rem 0.6rem; background: var(--gs-well); border: 1px solid var(--gs-line); color: var(--gs-accent); font-size: 0.9rem; visibility: hidden; }
-.gs-tooltip:hover > [role="tooltip"], .gs-tooltip:focus-within > [role="tooltip"] { visibility: visible; }
+span.gs-tooltip { display: inline-block; }
+.gs-tooltip > [role="tooltip"] {
+  width: max-content; max-width: min(28rem, calc(100vw - 1rem)); margin: 0;
+  padding: 0.2rem 0.3rem; background: #e6e6bf; border: 1px solid #000; color: #000;
+  font: 700 0.9375rem/1.2 var(--gs-mono); text-align: left; text-shadow: none;
+  text-transform: none; overflow-wrap: anywhere; pointer-events: none;
+}
+.gs-tooltip > [role="tooltip"] code { font: inherit; color: #555; white-space: nowrap; }
+.gs-tooltip > [role="tooltip"]:not([popover]) {
+  display: none; position: absolute; z-index: 4; left: 33.333%; top: calc(100% + 8px);
+}
+.gs-tooltip:is(:hover, :focus-within):not(:has([aria-expanded="true"])) > [role="tooltip"]:not([popover]) { display: block; }
+.gs-tooltip > [role="tooltip"][popover] { position: fixed; inset: auto; overflow: visible; }
 
 .gs, .gs * { scrollbar-color: var(--gs-line) var(--gs-well); }
 @media (max-width: 30rem) { :root { --gs-label: 40%; } }

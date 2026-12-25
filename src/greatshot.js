@@ -153,6 +153,7 @@ function combo(select) {
   button.className = select.className;
   button.id = id;
   button.disabled = select.disabled;
+  if (select.hasAttribute("aria-describedby")) button.setAttribute("aria-describedby", select.getAttribute("aria-describedby"));
   button.setAttribute("role", "combobox");
   button.setAttribute("aria-haspopup", "listbox");
   button.setAttribute("aria-controls", `${id}-menu`);
@@ -188,6 +189,7 @@ function combo(select) {
     items[active].scrollIntoView({ block: "nearest" });
   }
   function open() {
+    hideTip();
     menu.hidden = false;
     button.setAttribute("aria-expanded", "true");
     highlight(select.selectedIndex);
@@ -273,12 +275,69 @@ function countdown(el) {
   tick();
 }
 
+// Use the top layer so a tooltip can extend outside a scrolling panel.
+let activeTip;
+function hideTip() {
+  activeTip?.hidePopover();
+  activeTip = null;
+}
+function tooltip(tip) {
+  if (!tip.showPopover) return;
+  const host = tip.parentElement;
+  tip.popover = "manual";
+
+  function show() {
+    if (activeTip === tip || document.querySelector('.gs-combo > [aria-expanded="true"]')) return;
+    hideTip();
+    activeTip = tip;
+    tip.showPopover();
+    const rect = host.getBoundingClientRect();
+    const { width, height } = tip.getBoundingClientRect();
+    const edge = 5, gap = 8;
+    const right = document.documentElement.clientWidth - edge;
+    const bottom = document.documentElement.clientHeight - edge;
+    const above = rect.bottom + gap + height > bottom && rect.top > bottom - rect.bottom;
+    const y = above ? rect.top - gap - height : rect.bottom + gap;
+    tip.style.left = Math.max(edge, Math.min(rect.left + rect.width / 3, right - width)) + "px";
+    tip.style.top = Math.max(edge, Math.min(y, bottom - height)) + "px";
+  }
+  function hide() {
+    if (activeTip === tip) hideTip();
+  }
+  host.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); });
+  host.addEventListener("pointerleave", hide);
+  host.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) show(); });
+  host.addEventListener("focusout", hide);
+  host.addEventListener("click", hide);
+}
+document.addEventListener("keydown", e => {
+  if (activeTip && e.key === "Escape") {
+    e.preventDefault();
+    hideTip();
+  }
+});
+document.addEventListener("scroll", hideTip, true);
+window.addEventListener("resize", hideTip);
+
+function dialog(el) {
+  const panel = el.querySelector(":scope > .gs-window") ?? el;
+  if (panel.querySelector(".gs-dialog__close")) return;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "gs-btn gs-dialog__close";
+  close.setAttribute("aria-label", "Close");
+  close.textContent = "×";
+  close.addEventListener("click", () => el.close());
+  panel.append(close);
+}
+
 export function init(root = document) {
   const each = (selector, fn) => root.querySelectorAll(selector).forEach((el) => {
     if (el.gsReady) return;
     el.gsReady = true;
     fn(el);
   });
+  each("dialog.gs-dialog:not([data-gs-no-close])", dialog);
   each("[data-gs-cycle]", cycle);
   each("[data-gs-tri]", tri);
   each("[data-gs-bind]", bind);
@@ -288,5 +347,6 @@ export function init(root = document) {
   each("[data-gs-number]", number);
   each("[data-gs-fields]", fields);
   each("[data-gs-countdown]", countdown);
+  each('.gs-tooltip > [role="tooltip"]', tooltip);
 }
 init();
