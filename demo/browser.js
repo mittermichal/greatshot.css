@@ -6,17 +6,47 @@ const body = list.querySelector("tbody");
 const selected = () => body.querySelector('[aria-selected="true"]');
 const sources = document.querySelectorAll(".sources button");
 const types = { SW: "Stopwatch", Obj: "Objective", Cmpgn: "Campaign", MpVote: "Map Voting", LMS: "LMS" };
-const flags = ["Full", "Password", "Friendly fire", "Max lives", "Restricted", "Antilag", "Balanced", "Bots"];
-const filters = flags.map(name => {
+// In server.features order. Captions are neutral, required and excluded.
+const flags = [
+  { symbol: "■", color: "#eee", captions: ["Full", "Full only", "Not full"] },
+  { symbol: "🔒", color: "#ffc45c", captions: ["Password", "Requires password", "No password"] },
+  { symbol: "FF", color: "#eee", captions: ["Friendly fire", "Friendly fire on", "No friendly fire"] },
+  { symbol: "✚", color: "#aab571", captions: ["Max lives", "With max lives", "Without max lives"] },
+  { symbol: "⊘", color: "#f54432", title: "Restricted weapons", captions: ["Restricted", "Weapon limits", "No weapon limits"] },
+  { symbol: "➤", color: "#eee", captions: ["Antilag", "With antilag", "Without antilag"] },
+  { symbol: "⚖", color: "#dec294", title: "Balanced teams", captions: ["Balanced", "Balanced only", "Unbalanced only"] },
+  { symbol: "⚙", color: "#eee", captions: ["Bots", "With bots", "Without bots"] },
+];
+
+function flagIcon(symbol, color, title) {
+  const icon = document.createElement("span");
+  icon.className = "flag";
+  if (symbol === "🔒") {
+    icon.innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" role="img" aria-label="Password">
+      <path d="M4 7V5a4 4 0 0 1 8 0v2h-2V5a2 2 0 0 0-4 0v2z"/>
+      <path fill-rule="evenodd" d="M2 6h12v9H2zM7 9h2v3H7z"/>
+    </svg>`;
+  } else {
+    icon.textContent = symbol;
+  }
+  icon.style.color = color;
+  icon.title = title;
+  return icon;
+}
+
+const filters = flags.map(({ symbol, color, captions, title = captions[0] }) => {
   const label = document.createElement("label");
   const input = document.createElement("input");
+  const caption = document.createTextNode(captions[0]);
   input.type = "checkbox";
   input.className = "gs-check";
   input.dataset.gsTri = "0";
-  label.append(input, name);
+  const icon = flagIcon(symbol, color, title);
+  icon.setAttribute("aria-hidden", "true");
+  label.append(icon, input, caption);
   label.title = "Cycle through any, required and excluded";
   byId("flags").append(label);
-  return input;
+  return { input, caption, captions };
 });
 init(byId("flags"));
 
@@ -24,10 +54,6 @@ init(byId("flags"));
 const servers = new Map();
 const mods = byId("mod").dataset.gsCycle.split("|").slice(1);
 const colors = ["#54e7eb", "#ff5959", "#ff82e8", "#ffc451", "#76ec54", "#eee"];
-const symbols = ["◆", "FF", "✚", "", "⊘", "➤", "⚖"];
-const descriptions = ["Password", "Friendly fire", "Max lives", "Mod", "Restricted weapons", "Antilag", "Balanced teams"];
-const inks = ["#ffc45c", "#eee", "#aab571", "#ff513b", "#f54432", "#eee", "#dec294"];
-
 for (const [i, row] of [...body.rows].entries()) {
   const [title, map, slots, mode, latency] = row.cells;
   const name = title.textContent;
@@ -47,15 +73,14 @@ for (const [i, row] of [...body.rows].entries()) {
   latency.style.color = load > 75 ? "#ff4646" : load > 40 ? "#ffe435" : "#51ff26";
   latency.title = `Server load: ${load}%`;
   const icons = row.insertCell();
-  const enabled = [...features.slice(1, 4), true, ...features.slice(4, 7)];
-  enabled.forEach((on, j) => {
-    const icon = document.createElement("span");
-    icon.className = on ? "flag" : "flag flag-off";
-    icon.textContent = j === 3 ? mod[0] : symbols[j];
-    icon.style.color = inks[j];
-    icon.title = j === 3 ? mod : descriptions[j];
+  // The table shows the mod between max lives and weapon restrictions.
+  for (let j = 1; j <= 6; j++) {
+    if (j === 4) icons.append(flagIcon(mod[0], "#ff513b", mod));
+    const { symbol, color, captions, title = captions[0] } = flags[j];
+    const icon = flagIcon(symbol, color, title);
+    if (!features[j]) icon.classList.add("flag-off");
     icons.append(icon);
-  });
+  }
   const fav = document.createElement("input");
   fav.className = "gs-check";
   fav.type = "checkbox";
@@ -81,6 +106,9 @@ function updatePreview() {
 list.addEventListener("gs-change", updatePreview);
 
 function updateList() {
+  for (const { input, caption, captions } of filters) {
+    caption.data = captions[input.dataset.gsTri];
+  }
   const source = byId("source").textContent;
   const search = byId("map-filter").value.trim().toLowerCase();
   const mode = byId("game-type").textContent;
@@ -94,7 +122,7 @@ function updateList() {
     if (inSource) total++;
     row.hidden = !inSource || !server.map.toLowerCase().includes(search)
       || (mode !== "All" && mode !== server.type) || (mod !== "All" && mod !== server.mod)
-      || filters.some((input, i) => input.indeterminate ? server.features[i] : input.checked && !server.features[i]);
+      || filters.some(({ input }, i) => input.indeterminate ? server.features[i] : input.checked && !server.features[i]);
     if (!row.hidden) count++;
   }
   const current = selected();
@@ -114,7 +142,7 @@ function resetFilters(source) {
   byId("source").textContent = source;
   byId("game-type").textContent = byId("mod").textContent = "All";
   byId("map-filter").value = "";
-  for (const input of filters) {
+  for (const { input } of filters) {
     input.checked = input.indeterminate = false;
     input.dataset.gsTri = "0";
   }
@@ -150,18 +178,37 @@ connect.onclose = () => {
 };
 updateList();
 
-document.addEventListener("gs-activate", (e) => { byId("status").textContent = `Joining ${e.detail.value}`; });
+const passwordDialog = byId("password-required");
+const passwordInput = passwordDialog.querySelector("input");
+const passwordMask = passwordInput.nextElementSibling;
+// Keep native password editing and render only the character count in ET's style.
+passwordInput.oninput = () => { passwordMask.textContent = "*".repeat(passwordInput.value.length); };
+passwordInput.onscroll = () => { passwordMask.scrollLeft = passwordInput.scrollLeft; };
+passwordDialog.querySelector('button[type="button"]').onclick = () => passwordDialog.close();
 const joinDialog = byId("join-server");
-byId("show-join").onclick = () => {
+function joinServer(confirm) {
   const row = selected();
-  const name = row.cells[0].textContent;
+  const { name, features } = servers.get(row);
+  const join = () => { byId("status").textContent = `Joining ${name}`; };
+  if (features[1]) {
+    passwordDialog.returnValue = "";
+    passwordDialog.onclose = () => {
+      passwordInput.value = passwordMask.textContent = "";
+      if (passwordDialog.returnValue === "connect") join();
+    };
+    passwordDialog.showModal();
+    return;
+  }
+  if (!confirm) return join();
   byId("join-message").textContent = `Join ${name} on ${row.cells[1].textContent}?`;
   joinDialog.returnValue = "";
   joinDialog.onclose = () => {
-    if (joinDialog.returnValue === "join") byId("status").textContent = `Joining ${name}`;
+    if (joinDialog.returnValue === "join") join();
   };
   joinDialog.showModal();
-};
+}
+list.addEventListener("gs-activate", () => joinServer(false));
+byId("show-join").onclick = () => joinServer(true);
 const info = byId("server-info");
 const favorite = byId("favorite");
 const names = ["Rook", "Marmot", "Ember", "Rye", "Bramble", "Ash", "Nightjar", "Quartz",
