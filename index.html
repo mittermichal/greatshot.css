@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>greatshot.css</title>
+<link rel="stylesheet" href="/src/greatshot.css">
+<style>
+  main { max-width: 61rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+  h1 { margin: 0; font: 900 clamp(1.7rem, 9vw, 2.2rem)/1.1 var(--gs-font); text-transform: uppercase; color: var(--gs-accent); } header p { margin: 0.3rem 0 0; color: var(--gs-accent); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 1rem; align-items: start; }
+  @media (max-width: 32rem) { .gs-actions .gs-tooltip > [role="tooltip"] { left: auto; right: 0; max-width: 10rem; } }
+  #status { margin: 0 0 0.75rem; }
+  .gs-row:has(.sensitivity) { grid-template-columns: max(var(--gs-label), 12ch) minmax(0, 1fr); }
+  .sensitivity { display: flex; align-items: center; gap: 0.5rem; }
+  .sensitivity output { min-width: 4ch; color: var(--gs-accent); }
+  .filters { margin: 0.75rem 0; }
+</style>
+</head>
+<body class="gs">
+<main>
+  <header>
+    <div><h1>greatshot.css</h1><p>Dense, keyboard-friendly game menus for the web.</p></div>
+    <label class="gs-option" style="white-space:nowrap;margin:0">Team colours
+      <select class="gs-select" id="team"><option value="">Neutral</option><option value="north">North</option><option value="south">South</option></select>
+    </label>
+  </header>
+
+  <section class="gs-window">
+    <h2 class="gs-window__title">Settings</h2>
+    <div class="cols">
+      <fieldset class="gs-group" data-gs-fields><legend class="gs-group__title">Player</legend>
+        <div class="gs-row"><label for="name">Callsign</label><input class="gs-input" id="name" value="Marmot"></div>
+        <div class="gs-row"><label for="fov">Field of view</label><input class="gs-input" id="fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95"></div>
+        <div class="gs-row"><span id="l-auto">Automatic reload</span><button class="gs-value" id="auto" aria-labelledby="l-auto auto" data-gs-cycle="Yes|No">Yes</button></div>
+        <div class="gs-row"><span id="l-det">Scenery detail</span><button class="gs-value" id="det" aria-labelledby="l-det det" data-gs-cycle="Low|Medium|High">Medium</button></div>
+        <div class="gs-row"><label for="hit">Hit sounds</label><input class="gs-check" id="hit" type="checkbox" checked></div>
+      </fieldset>
+      <fieldset class="gs-group"><legend class="gs-group__title">Controls</legend>
+        <div class="gs-row"><span id="l-fwd">Move forward</span><button class="gs-value" id="fwd" aria-labelledby="l-fwd fwd" data-gs-bind="KeyW|ArrowUp"></button></div>
+        <div class="gs-row"><span id="l-crouch">Crouch</span><button class="gs-value" id="crouch" aria-labelledby="l-crouch crouch" data-gs-bind="KeyC"></button></div>
+        <div class="gs-row"><span id="l-map">Open map</span><button class="gs-value" id="map" aria-labelledby="l-map map" data-gs-bind=""></button></div>
+        <div class="gs-row">
+          <label for="sens">Sensitivity:</label>
+          <div class="sensitivity">
+            <input class="gs-slider" id="sens" type="range" min="1" max="30" step="0.1" value="5" aria-describedby="sens-default">
+            <output for="sens" id="sens-value">5</output>
+            <span hidden id="sens-default">Default 5</span>
+          </div>
+        </div>
+        <div class="gs-row"><label for="screen">Screen mode</label><select class="gs-select" id="screen" data-gs-combo><option>Window</option><option>Borderless</option><option selected>Full screen</option></select></div>
+      </fieldset>
+    </div>
+    <div class="gs-actions">
+      <button class="gs-btn" id="open_">Restore defaults</button>
+      <span class="gs-tooltip"><button class="gs-btn">Save</button><span role="tooltip">Applies on the next map</span></span>
+      <button class="gs-btn" disabled>Undo</button>
+    </div>
+  </section>
+
+  <section class="gs-window">
+    <h2 class="gs-window__title">Find a server</h2>
+    <div class="gs-list" tabindex="-1"><table>
+      <thead><tr><th style="width:40%"><button>Server</button></th><th><button>Map</button></th><th><button>Players</button></th><th><button>Ping</button></th></tr></thead>
+      <tbody>
+        <tr aria-selected="true"><td>Night Shift</td><td>Quarry Road</td><td>18/24</td><td>31</td></tr>
+        <tr aria-selected="false"><td>Sunday Regulars</td><td>Salt Harbour</td><td>9/20</td><td>44</td></tr>
+        <tr aria-selected="false"><td>Beginners Welcome</td><td>Mill Bridge</td><td>12/32</td><td>58</td></tr>
+        <tr aria-selected="false"><td>Six a Side</td><td>Signal Hill</td><td>11/12</td><td>102</td></tr>
+      </tbody></table></div>
+    <div class="filters">
+      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="0">Full</label>
+      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="1">Friendly fire</label>
+      <label class="gs-option"><input class="gs-check" type="checkbox" data-gs-tri="2">Bots</label>
+    </div>
+    <p id="status" role="status">Double-click a server to join.</p>
+    <div class="gs-actions"><button class="gs-btn">Join</button><button class="gs-btn">Refresh</button></div>
+  </section>
+
+  <section class="gs-window">
+    <h2 class="gs-window__title">Other parts</h2>
+    <div class="gs-tabs">
+      <input type="radio" name="t" id="t1" checked><label for="t1">Download</label>
+      <section><p id="dl">Fetching Salt Harbour, 65%</p><div class="gs-progress" role="progressbar" aria-labelledby="dl" aria-valuenow="65" style="--value:65%"><span></span></div></section>
+      <input type="radio" name="t" id="t2"><label for="t2">Join as</label>
+      <section><label class="gs-option"><input class="gs-radio" type="radio" name="r" checked>Player</label><label class="gs-option"><input class="gs-radio" type="radio" name="r">Spectator</label></section>
+    </div>
+  </section>
+
+  <dialog class="gs-dialog" id="dialog" aria-labelledby="dt"><form method="dialog" class="gs-window">
+    <h2 class="gs-window__title" id="dt">Restore defaults?</h2><p>Your controls and player settings will be reset. Closing in <span class="gs-countdown" id="count">15</span> seconds.</p>
+    <div class="gs-actions"><button class="gs-btn">Restore</button><button class="gs-btn">Cancel</button></div>
+  </form></dialog>
+</main>
+<script type="module" src="/src/greatshot.js"></script>
+<script type="module">
+  import { init } from "/src/greatshot.js";
+  const sensitivity = document.getElementById("sens");
+  const showSensitivity = () => { document.getElementById("sens-value").value = sensitivity.value; };
+  sensitivity.addEventListener("input", showSensitivity);
+  showSensitivity();
+  team.onchange = () => { document.body.dataset.team = team.value; };
+  document.addEventListener("gs-activate", (e) => { document.getElementById("status").textContent = `Joining ${e.detail.value}`; });
+  open_.onclick = () => {
+    const old = document.getElementById("count"), fresh = old.cloneNode();
+    fresh.dataset.gsCountdown = 15;
+    fresh.addEventListener("gs-done", () => dialog.close());
+    old.replaceWith(fresh);
+    init(dialog);
+    dialog.showModal();
+  };
+</script>
+</body>
+</html>

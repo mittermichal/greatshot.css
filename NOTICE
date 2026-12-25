@@ -1,0 +1,18 @@
+greatshot.css - GPLv3, see LICENSE (including the additional terms at its end).
+
+The menu styling and widget behaviour in src/greatshot.js and src/greatshot.css are a modified
+JavaScript/CSS port of parts of ET: Legacy’s etmain/ui/menumacros.h,
+etmain/ui/playonline.menu and src/ui/ui_menuitem.c. This is an
+altered version, not the original program.
+
+  Wolfenstein: Enemy Territory GPL Source Code
+  Copyright (C) 1999-2010 id Software LLC, a ZeniMax Media company.
+
+  ET: Legacy
+  Copyright (C) 2012-2024 ET:Legacy team <mail@etlegacy.com>
+
+No game textures, logos or other game artwork are included.
+Not affiliated with or endorsed by id Software, ZeniMax or the ET: Legacy team.
+
+The project layout was inspired by cs16.css, Copyright (c) 2025 Samuel Breznjak (MIT).
+Courier Prime (fonts/) is under the SIL Open Font License, see fonts/OFL.txt.
