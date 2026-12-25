@@ -28,7 +28,9 @@
   .helpers { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
   .voice-demo { display: grid; gap: 0.65rem; justify-items: start; max-width: 100%; }
   .voice-demo output { color: var(--gs-accent); }
-  .loading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .parts { align-items: stretch; }
+  .parts .parts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-height: 2.25rem; padding-inline: 0.35rem; }
+  .parts .gs-progress { flex: 1 1 12rem; min-width: 0; }
   #server-info dl { display: grid; grid-template-columns: 39% 1fr; margin: 0 0 1.2em; overflow-wrap: anywhere; }
   #server-info dd { margin: 0; }
   #server-info table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -345,17 +347,22 @@
 
   <section class="gs-window">
     <h2 class="gs-window__title">Other parts</h2>
-    <div class="gs-tabs">
-      <input type="radio" name="t" id="t1" checked><label for="t1">Loading</label>
-      <section>
-        <div class="loading">
+    <div class="cols parts">
+      <fieldset class="gs-group">
+        <legend class="gs-group__title">Loading</legend>
+        <div class="parts-row">
           <div class="gs-progress" id="loading" role="progressbar" aria-label="Loading Salt Harbour"
                aria-valuenow="55" aria-valuetext="weapons, 55%" style="--value:55%"><span>- weapons -</span></div>
           <button type="button" class="gs-btn" id="replay">Replay loading</button>
         </div>
-      </section>
-      <input type="radio" name="t" id="t2"><label for="t2">Join as</label>
-      <section><label class="gs-option"><input class="gs-radio" type="radio" name="r" checked>Player</label><label class="gs-option"><input class="gs-radio" type="radio" name="r">Spectator</label></section>
+      </fieldset>
+      <fieldset class="gs-group">
+        <legend class="gs-group__title">Join as</legend>
+        <div class="parts-row">
+          <label class="gs-option"><input class="gs-radio" type="radio" name="r" checked>Player</label>
+          <label class="gs-option"><input class="gs-radio" type="radio" name="r">Spectator</label>
+        </div>
+      </fieldset>
     </div>
   </section>
 
