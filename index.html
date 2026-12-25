@@ -31,6 +31,13 @@
   .parts { align-items: stretch; }
   .parts .parts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-height: 2.25rem; padding-inline: 0.35rem; }
   .parts .gs-progress { flex: 1 1 12rem; min-width: 0; }
+  #exit { justify-self: end; min-width: 8rem; }
+  #exit-game { width: min(18rem, calc(100% - 2rem)); }
+  #exit-message { text-align: center; margin: 0.35rem 0 0; }
+  .compact-dialog .gs-window { padding: 0.25rem 0.5rem 0.5rem; background: rgb(0 0 0 / 80%); }
+  .compact-dialog .gs-window__title { margin: 0 -0.25rem 0.15rem; background: var(--gs-title); font-size: 0.875rem; }
+  .compact-dialog .gs-actions { margin-top: 1.15rem; }
+  .compact-dialog .gs-btn { flex: 1; padding: 0.3em 0 0; font-size: 1.2rem; line-height: 1.15; }
   #server-info dl { display: grid; grid-template-columns: 39% 1fr; margin: 0 0 1.2em; overflow-wrap: anywhere; }
   #server-info dd { margin: 0; }
   #server-info table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -50,7 +57,7 @@
 <main>
   <header>
     <div>
-      <h1>greatshot.css</h1>
+      <h1 tabindex="-1">greatshot.css</h1>
       <p>CSS library based on Wolfenstein: Enemy Territory UI.<br>
         Licensed under <span class="gs-tooltip"><a href="https://github.com/mittermichal/greatshot.css/blob/main/LICENSE" aria-describedby="tip-licence">GPLv3 with additional terms</a><span role="tooltip" id="tip-licence">greatshot.css adapts menu code from ET: Legacy, which uses GPLv3 with additional terms from the original Wolfenstein: Enemy Territory source release.</span></span>.<br>
         Inspired by <a href="https://github.com/ekmas/cs16.css">cs16.css</a>.</p>
@@ -374,7 +381,20 @@
     </div>
   </section>
 
-  <dialog class="gs-dialog" id="password-required" aria-labelledby="password-title" data-gs-no-close>
+  <button type="button" class="gs-btn" id="exit" aria-haspopup="dialog" aria-controls="exit-game">Exit</button>
+
+  <dialog class="gs-dialog compact-dialog" id="exit-game" aria-labelledby="exit-title" aria-describedby="exit-message" data-gs-no-close>
+    <form method="dialog" class="gs-window">
+      <h2 class="gs-window__title" id="exit-title">Exit Game</h2>
+      <p id="exit-message">Yeah, right, like YOU have<br>anything better to do!</p>
+      <div class="gs-actions">
+        <button class="gs-btn" value="yes" autofocus>Yes</button>
+        <button class="gs-btn" value="no">No</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="gs-dialog compact-dialog" id="password-required" aria-labelledby="password-title" data-gs-no-close>
     <form method="dialog" class="gs-window" autocomplete="off">
       <h2 class="gs-window__title" id="password-title">Password Required</h2>
       <label>Password:
@@ -462,6 +482,18 @@
 <script type="module" src="./demo/browser.js"></script>
 <script type="module">
   import { init } from "./src/greatshot.js";
+  const exitGame = document.getElementById("exit-game");
+  document.getElementById("exit").onclick = () => {
+    exitGame.returnValue = "";
+    exitGame.showModal();
+  };
+  exitGame.onclose = () => {
+    if (exitGame.returnValue === "yes") {
+      document.querySelector("h1").focus();
+      window.scrollTo(0, 0);
+    }
+  };
+
   const sensitivity = document.getElementById("sens");
   const showSensitivity = () => { document.getElementById("sens-value").value = sensitivity.value; };
   sensitivity.addEventListener("input", showSensitivity);
