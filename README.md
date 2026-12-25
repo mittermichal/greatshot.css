@@ -16,6 +16,10 @@ Not affiliated with or endorsed by id Software, ZeniMax or the ET: Legacy team.
 
 Keep `fonts/` next to `css/`. See `index.html` for markup of every component.
 
+Use `<input type="checkbox" class="gs-check">` for a two-state checkbox with a hand-drawn X. Add `data-gs-tri="0"` for a three-state filter.
+
+Both use the normal text color and brighten on hover or keyboard focus. To keep the marks white, set `--gs-check-mark-color: #fff` on a checkbox or its container. The demo also highlights the active filter borders in `demo/browser.css`.
+
 | Attribute | Behaviour |
 |---|---|
 | `data-gs-cycle="Low\|High"` | click for next, right click for previous |

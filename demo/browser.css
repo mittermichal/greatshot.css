@@ -39,7 +39,7 @@ h3.browser-title { text-transform: uppercase; }
 #flags label { cursor: pointer; }
 #flags .flag { flex: 0 0 1.1rem; }
 #flags label:hover { color: var(--gs-accent); }
-#flags .gs-check:is(:checked, :indeterminate) { border-color: #fff; }
+#flags .gs-check:is(:checked, :indeterminate) { --gs-check-mark-color: #fff; border-color: var(--gs-check-mark-color); }
 .browser .gs-check { width: 0.75rem; height: 0.75rem; background-color: transparent; }
 .browser-results { margin-top: 0.5rem; }
 .browser .gs-list { background: transparent; height: 19.5rem; max-height: none; scroll-padding-top: 1.5rem; }
