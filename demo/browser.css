@@ -20,8 +20,7 @@
 #source[data-source="Favorites"] { color: #ffed42; }
 #flags { grid-column: span 2; display: grid; grid-template: repeat(4,1fr) / repeat(2,1fr); grid-auto-flow: column; }
 #flags label { cursor: pointer; }
-#flags label:has(:checked) { color: var(--gs-accent); }
-#flags label:has(:indeterminate) { color: var(--gs-danger); }
+#flags label:has(:checked, :indeterminate) { color: var(--gs-accent); }
 .browser .gs-check { width: 0.75rem; height: 0.75rem; background-color: transparent; }
 .browser-results { margin-top: 0.5rem; }
 .browser .gs-list { background: transparent; height: 19.5rem; max-height: none; scroll-padding-top: 1.5rem; }

@@ -19,7 +19,7 @@ Keep `fonts/` next to `css/`. See `index.html` for markup of every component.
 | Attribute | Behaviour |
 |---|---|
 | `data-gs-cycle="Low\|High"` | click for next, right click for previous |
-| `data-gs-tri="0"` | off, on, excluded |
+| `data-gs-tri="0"` | empty for off, ✓ for included, × for excluded |
 | `data-gs-bind="KeyW"` | click, then press a key; Backspace clears, Escape cancels |
 | `data-gs-combo` | on a `gs-select`: scripted dropdown, falls back to the native one |
 | `data-gs-default="5"` | sets which lower tooth marks the default on a `gs-slider`. The script uses the initial `value` otherwise. |
