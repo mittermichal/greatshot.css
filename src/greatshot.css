@@ -158,8 +158,12 @@
 .gs-check--ink:checked::after, .gs-check:indeterminate::after {
   --gs-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 2L5 3Q10 10 19 17L16 19Q6 10 1 2Z M1 18Q6 10 17 1L19 2Q8 15 3 19Z'/%3E%3C/svg%3E");
 }
+.gs-check--ink, .gs-radio { color: var(--gs-text); }
+.gs-check--ink:is(:hover, :focus-visible), .gs-radio:is(:hover, :focus-visible),
+.gs-row:hover .gs-check--ink, .gs-option:hover > .gs-radio { color: var(--gs-accent); }
+.gs-check--ink:checked::after { background: currentColor; }
 .gs-radio { border-radius: 50%; }
-.gs-radio:checked { border: 0.35rem solid #fff; }
+.gs-radio:checked { border: 0.35rem solid currentColor; }
 .gs-option { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 1rem; }
 .gs-option:has(> .gs-radio):hover { color: var(--gs-accent); }
 
