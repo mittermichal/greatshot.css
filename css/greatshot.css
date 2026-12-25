@@ -144,13 +144,13 @@
 /* Checkbox (indeterminate is the third, "excluded" state) and radio */
 .gs-check, .gs-radio { -webkit-appearance: none; -moz-appearance: none; appearance: none; flex: none; width: 1.05rem; height: 1.05rem; margin: 0; background: var(--gs-well); cursor: pointer; border: 1px solid var(--gs-text); }
 .gs-check:hover, .gs-radio:hover { border-color: var(--gs-accent); }
-.gs-check:not([data-gs-tri]):checked {
+.gs-check:not([data-gs-tri], .gs-check--ink):checked {
   background: linear-gradient(45deg, transparent 43%, var(--gs-accent) 43% 57%, transparent 57%),
     linear-gradient(-45deg, transparent 43%, var(--gs-accent) 43% 57%, transparent 57%), var(--gs-well);
 }
 /* Tapered pen strokes extend across the outline without changing the hit area. */
-.gs-check[data-gs-tri], .gs-check:indeterminate { position: relative; }
-.gs-check[data-gs-tri]:checked::after, .gs-check:indeterminate::after {
+.gs-check--ink, .gs-check[data-gs-tri], .gs-check:indeterminate { position: relative; }
+.gs-check--ink:checked::after, .gs-check[data-gs-tri]:checked::after, .gs-check:indeterminate::after {
   content: ""; position: absolute; inset: -1px; background: #fff; pointer-events: none;
   -webkit-mask: var(--gs-mark) center / contain no-repeat;
           mask: var(--gs-mark) center / contain no-repeat;
@@ -159,12 +159,13 @@
   inset: -25% -25% -10% -15%;
   --gs-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 11Q2 9 4 11L7 16Q11 8 19 1L17 5Q12 11 8 19L6 19Q4 14 1 11Z'/%3E%3C/svg%3E");
 }
-.gs-check:indeterminate::after {
+.gs-check--ink:checked::after, .gs-check:indeterminate::after {
   --gs-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 2L5 3Q10 10 19 17L16 19Q6 10 1 2Z M1 18Q6 10 17 1L19 2Q8 15 3 19Z'/%3E%3C/svg%3E");
 }
 .gs-radio { border-radius: 50%; }
-.gs-radio:checked { border: 0.35rem solid var(--gs-accent); }
+.gs-radio:checked { border: 0.35rem solid #fff; }
 .gs-option { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 1rem; }
+.gs-option:has(> .gs-radio):hover { color: var(--gs-accent); }
 
 /* Snap the default to the nearest lower tooth along the thumb’s travel. */
 .gs-slider {
