@@ -31,7 +31,19 @@
   .parts { align-items: stretch; }
   .parts .parts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-height: 2.25rem; padding-inline: 0.35rem; }
   .parts .gs-progress { flex: 1 1 12rem; min-width: 0; }
-  #exit { justify-self: end; min-width: 8rem; }
+  .main-actions { justify-content: flex-end; }
+  .main-actions .gs-btn { flex: 0 1 8rem; }
+  #credits { text-align: center; }
+  #credits .gs-dialog__body { padding-block: 1.25rem; color: #fff; }
+  #credits h2 { margin: 0; font: 900 clamp(1.5rem, 7vw, 2.5rem)/1.1 var(--gs-font); text-transform: uppercase; }
+  #credits p { margin: 0.4rem 0 0; text-wrap: balance; }
+  #credits dl { margin: 0; }
+  #credits dt { margin: 1.15rem 0 0.25rem; color: #ff4949; font: 900 0.875rem/1.2 var(--gs-font); text-transform: uppercase; }
+  #credits dd { margin: 0; }
+  #credits .gs-btn { text-decoration: none; }
+  @media (max-width: 24rem) {
+    #credits .gs-btn { font-size: 0.875rem; }
+  }
   #exit-game { width: min(18rem, calc(100% - 2rem)); }
   #exit-message { text-align: center; margin: 0.35rem 0 0; }
   .compact-dialog .gs-window { padding: 0.25rem 0.5rem 0.5rem; background: rgb(0 0 0 / 80%); }
@@ -381,7 +393,34 @@
     </div>
   </section>
 
-  <button type="button" class="gs-btn" id="exit" aria-haspopup="dialog" aria-controls="exit-game">Exit</button>
+  <footer class="gs-actions main-actions">
+    <button type="button" class="gs-btn" id="show-credits" aria-haspopup="dialog" aria-controls="credits">Credits</button>
+    <button type="button" class="gs-btn" id="exit" aria-haspopup="dialog" aria-controls="exit-game">Exit</button>
+  </footer>
+
+  <dialog class="gs-dialog" id="credits" aria-label="greatshot.css Credits" data-gs-no-close>
+    <form method="dialog" class="gs-window">
+      <div class="gs-dialog__body" tabindex="0">
+        <h2>greatshot.css</h2>
+        <p>Developed by Michal “Kimi” Mitter</p>
+        <dl>
+          <dt>Original game</dt>
+          <dd>Wolfenstein: Enemy Territory<br>Splash Damage &amp; id Software</dd>
+          <dt>Menu design and behaviour</dt>
+          <dd>The ET: Legacy team and contributors</dd>
+          <dt>Project inspiration</dt>
+          <dd>cs16.css by Samuel Breznjak</dd>
+          <dt>Typeface</dt>
+          <dd>Courier Prime</dd>
+        </dl>
+      </div>
+      <div class="gs-actions">
+        <button class="gs-btn" autofocus>Back</button>
+        <a class="gs-btn" href="https://github.com/mittermichal/greatshot.css/blob/main/LICENSE">Licence</a>
+        <a class="gs-btn" href="https://github.com/mittermichal/greatshot.css">GitHub</a>
+      </div>
+    </form>
+  </dialog>
 
   <dialog class="gs-dialog compact-dialog" id="exit-game" aria-labelledby="exit-title" aria-describedby="exit-message" data-gs-no-close>
     <form method="dialog" class="gs-window">
@@ -482,6 +521,7 @@
 <script type="module" src="./demo/browser.js"></script>
 <script type="module">
   import { init } from "./src/greatshot.js";
+  document.getElementById("show-credits").onclick = () => document.getElementById("credits").showModal();
   const exitGame = document.getElementById("exit-game");
   document.getElementById("exit").onclick = () => {
     exitGame.returnValue = "";

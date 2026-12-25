@@ -4,6 +4,7 @@ The menu styling and widget behaviour in src/ and demo/ are a modified
 JavaScript/CSS port of parts of ET: Legacy’s etmain/ui/menumacros.h,
 etmain/ui/wm_quickmessage.menu, etmain/ui/wm_quickmessageAlt.menu,
 etmain/ui/playonline.menu, etmain/ui/playonline_serverinfo.menu, etmain/ui/quit.menu,
+etmain/ui/credits_etlegacy.menu,
 src/ui/ui_main.c, src/ui/ui_menuitem.c, src/ui/ui_menu.c and src/ui/ui_parse.c. The loading meter and
 demo adapt src/cgame/cg_loadpanel.c and src/cgame/cg_main.c. This is an
 altered version, not the original program.
