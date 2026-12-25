@@ -20,6 +20,7 @@
   .gs-row:has(.sensitivity) { grid-template-columns: max(var(--gs-label), 12ch) minmax(0, 1fr); }
   .sensitivity { display: flex; align-items: center; gap: 0.5rem; }
   .sensitivity output { min-width: 4ch; color: var(--gs-accent); }
+  .helpers { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
   .loading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   #server-info dl { display: grid; grid-template-columns: 39% 1fr; margin: 0 0 1.2em; overflow-wrap: anywhere; }
   #server-info dd { margin: 0; }
@@ -270,6 +271,54 @@
       <div class="gs-actions"><button class="gs-btn" value="connect">Connect</button><button class="gs-btn" formnovalidate>Back</button></div>
     </form>
   </dialog>
+
+  <div class="helpers">
+    <section class="gs-help">
+      <h2 class="gs-help__title">Demo controls</h2>
+      <dl>
+        <dt>TAB</dt><dd>scores</dd>
+        <dt>F1-F5</dt><dd>avidemo record</dd>
+        <dt>F11-F12</dt><dd>screenshot</dd>
+        <dt class="gs-help__break">KP_DOWN</dt><dd>slow down (--)</dd>
+        <dt>KP_LEFT</dt><dd>slow down (-)</dd>
+        <dt>KP_UP</dt><dd>speed up (++)</dd>
+        <dt>KP_RIGHT</dt><dd>speed up (+)</dd>
+        <dt>KP_5</dt><dd>normal speed</dd>
+        <dt>SPACE</dt><dd>pause demo</dd>
+        <dt class="gs-help__break">ENTER</dt><dd>External view</dd>
+        <dt>LFT/RGHT</dt><dd>Change angle</dd>
+        <dt class="gs-help__alt">UP/DOWN</dt><dd>Move in/out</dd>
+        <dt class="gs-help__break gs-help__alt">ALT</dt><dd>more options</dd>
+        <dt class="gs-help__break">MOUSE1</dt><dd>Select/move view</dd>
+        <dt>MOUSE2</dt><dd>Swap w/main view</dd>
+        <dt>MOUSE3</dt><dd>Toggle on/off</dd>
+        <dt>SHIFT</dt><dd>Hold to resize</dd>
+        <dt>KP_PGUP</dt><dd>Enable a view</dd>
+        <dt>KP_PGDN</dt><dd>Close a view</dd>
+        <dt class="gs-help__break">BACKSPACE</dt><dd>help on/off</dd>
+      </dl>
+    </section>
+    <section class="gs-help gs-help--spectator">
+      <h2 class="gs-help__title">Spectator controls</h2>
+      <dl>
+        <dt>MOUSE1</dt><dd>select a client view from list to main window</dd>
+        <dt class="gs-help__break">SHIFT</dt><dd>hold to resize a window on mouse movement</dd>
+        <dt class="gs-help__break">MWHEELUP</dt><dd>make a window for the client from list</dd>
+        <dt>MWHEELDOWN</dt><dd>delete the window for the client from list or window</dd>
+        <dt>MOUSE2</dt><dd>swap a window with main view from window</dd>
+        <dt class="gs-help__break">ENTER</dt><dd>toggle third person view</dd>
+        <dt>UPARROW</dt><dd>decrease third person range</dd>
+        <dt>DOWNARROW</dt><dd>increase third person range</dd>
+        <dt>RIGHTARROW</dt><dd>increase third person angle (rotate view on right)</dd>
+        <dt>LEFTARROW</dt><dd>decrease third person angle (rotate view on left)</dd>
+        <dt class="gs-help__break">TAB</dt><dd>hold to show score</dd>
+        <dt>F11</dt><dd>screenshot</dd>
+        <dt>F12</dt><dd>auto screenshot</dd>
+        <dt>BACKSPACE</dt><dd>help on/off</dd>
+        <dt>M</dt><dd>close multiview</dd>
+      </dl>
+    </section>
+  </div>
 
   <section class="gs-window">
     <h2 class="gs-window__title">Other parts</h2>

@@ -99,6 +99,26 @@ the same class on an image.
 </dialog>
 ```
 
+## Help windows
+
+Use `.gs-help` for demo playback. Add `.gs-help--spectator` for the
+multiview panel with right-aligned keys. Both size to their contents and
+wrap descriptions on narrow screens. Position the panel in your own layout.
+
+```html
+<section class="gs-help">
+  <h2 class="gs-help__title">Demo controls</h2>
+  <dl>
+    <dt>SPACE</dt><dd>pause demo</dd>
+    <dt class="gs-help__alt">ALT</dt><dd>more options</dd>
+    <dt class="gs-help__break">BACKSPACE</dt><dd>help on/off</dd>
+  </dl>
+</section>
+```
+
+On a key, `.gs-help__break` starts a new group and `.gs-help__alt` gives
+the row the alternate camera-control colours. The shortcuts are display only.
+
 ## Loading bar
 
 Set `--value` to the loaded percentage and keep `aria-valuenow` in sync. The
