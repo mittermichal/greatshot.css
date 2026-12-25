@@ -56,30 +56,30 @@
     <h2 class="gs-window__title">Settings</h2>
     <div class="cols">
       <fieldset class="gs-group" data-gs-fields><legend class="gs-group__title">Player</legend>
-        <div class="gs-row gs-tooltip"><label for="name">Callsign</label><input class="gs-input" id="name" aria-describedby="tip-name" value="Marmot">
+        <div class="gs-row gs-tooltip"><label for="name">Player Alias</label><input class="gs-input" id="name" aria-describedby="tip-name" value="Marmot">
           <span role="tooltip" id="tip-name">Choose the name shown to other players. <code>cvar: name</code></span>
         </div>
-        <div class="gs-row gs-tooltip"><label for="fov">Field of view</label><input class="gs-input" id="fov" aria-describedby="tip-fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95">
+        <div class="gs-row gs-tooltip"><label for="fov">Field Of View</label><input class="gs-input" id="fov" aria-describedby="tip-fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95">
           <span role="tooltip" id="tip-fov">Set field of view. <code>cvar: cg_fov</code></span>
         </div>
-        <div class="gs-row gs-tooltip"><span id="l-auto">Automatic reload</span><button class="gs-value" id="auto" aria-describedby="tip-auto" aria-labelledby="l-auto auto" data-gs-cycle="Yes|No">Yes</button>
+        <div class="gs-row gs-tooltip"><span id="l-auto">Automatic Reload</span><button class="gs-value" id="auto" aria-describedby="tip-auto" aria-labelledby="l-auto auto" data-gs-cycle="Yes|No">Yes</button>
           <span role="tooltip" id="tip-auto">Reload when the clip runs out. <code>cvar: cg_autoReload</code></span>
         </div>
-        <div class="gs-row gs-tooltip"><span id="l-det">Scenery detail</span><button class="gs-value" id="det" aria-describedby="tip-det" aria-labelledby="l-det det" data-gs-cycle="Low|Medium|High">Medium</button>
+        <div class="gs-row gs-tooltip"><span id="l-det">Texture Detail</span><button class="gs-value" id="det" aria-describedby="tip-det" aria-labelledby="l-det det" data-gs-cycle="Low|Medium|High">Medium</button>
           <span role="tooltip" id="tip-det">Right-click to cycle backwards.</span>
         </div>
-        <div class="gs-row gs-tooltip"><label for="hit">Hit sounds</label><input class="gs-check" id="hit" aria-describedby="tip-hit" type="checkbox" checked>
+        <div class="gs-row gs-tooltip"><label for="hit">Hit Sounds</label><input class="gs-check" id="hit" aria-describedby="tip-hit" type="checkbox" checked>
           <span role="tooltip" id="tip-hit">Play a sound when you hit a target.</span>
         </div>
       </fieldset>
       <fieldset class="gs-group"><legend class="gs-group__title">Controls</legend>
-        <div class="gs-row gs-tooltip"><span id="l-fwd">Move forward</span><button class="gs-value" id="fwd" aria-describedby="tip-fwd" aria-labelledby="l-fwd fwd" data-gs-bind="KeyW|ArrowUp"></button>
+        <div class="gs-row gs-tooltip"><span id="l-fwd">Move Forward</span><button class="gs-value" id="fwd" aria-describedby="tip-fwd" aria-labelledby="l-fwd fwd" data-gs-bind="KeyW|ArrowUp"></button>
           <span role="tooltip" id="tip-fwd"><code>cmd: +forward</code></span>
         </div>
         <div class="gs-row gs-tooltip"><span id="l-crouch">Crouch</span><button class="gs-value" id="crouch" aria-describedby="tip-crouch" aria-labelledby="l-crouch crouch" data-gs-bind="KeyC"></button>
           <span role="tooltip" id="tip-crouch"><code>cmd: +movedown</code></span>
         </div>
-        <div class="gs-row gs-tooltip"><span id="l-map">Open map</span><button class="gs-value" id="map" aria-describedby="tip-map" aria-labelledby="l-map map" data-gs-bind=""></button>
+        <div class="gs-row gs-tooltip"><span id="l-map">Open Map</span><button class="gs-value" id="map" aria-describedby="tip-map" aria-labelledby="l-map map" data-gs-bind=""></button>
           <span role="tooltip" id="tip-map"><code>cmd: +mapexpand</code></span>
         </div>
         <div class="gs-row gs-tooltip">
@@ -91,13 +91,13 @@
           </div>
           <span role="tooltip" id="tip-sens">Set mouse sensitivity. <code>cvar: sensitivity</code></span>
         </div>
-        <div class="gs-row gs-tooltip"><label for="screen">Screen mode</label><select class="gs-select" id="screen" aria-describedby="tip-screen" data-gs-combo><option>Window</option><option>Borderless</option><option selected>Full screen</option></select>
+        <div class="gs-row gs-tooltip"><label for="screen">Display Mode</label><select class="gs-select" id="screen" aria-describedby="tip-screen" data-gs-combo><option>Window</option><option>Borderless</option><option selected>Full Screen</option></select>
           <span role="tooltip" id="tip-screen">Set display mode.</span>
         </div>
       </fieldset>
     </div>
     <div class="gs-actions">
-      <button class="gs-btn" id="open_">Restore defaults</button>
+      <button class="gs-btn" id="open_">Restore Defaults</button>
       <span class="gs-tooltip"><button class="gs-btn" aria-describedby="tip-save">Save</button><span role="tooltip" id="tip-save">Applies on the next map</span></span>
       <button class="gs-btn" disabled>Undo</button>
     </div>
@@ -350,7 +350,7 @@
   </dialog>
 
   <dialog class="gs-dialog" id="dialog" aria-labelledby="dt"><form method="dialog" class="gs-window">
-    <h2 class="gs-window__title" id="dt">Restore defaults?</h2><p>Your controls and player settings will be reset. Closing in <span class="gs-countdown" id="count">15</span> seconds.</p>
+    <h2 class="gs-window__title" id="dt">Restore Defaults?</h2><p>Your controls and player settings will be reset. Closing in <span class="gs-countdown" id="count">15</span> seconds.</p>
     <div class="gs-actions"><button class="gs-btn">Restore</button><button class="gs-btn">Cancel</button></div>
   </form></dialog>
 </main>
