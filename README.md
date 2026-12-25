@@ -119,6 +119,23 @@ wrap descriptions on narrow screens. Position the panel in your own layout.
 On a key, `.gs-help__break` starts a new group and `.gs-help__alt` gives
 the row the alternate camera-control colours. The shortcuts are display only.
 
+## Voice chat menu
+
+Use `.gs-voice` with a Message heading and one button per choice. Include
+the number or letter in the button text.
+
+```html
+<section class="gs-voice" aria-label="Voice chat">
+  <h2 class="gs-voice__title">Message</h2>
+  <button type="button">1. Statements</button>
+  <button type="button">2. Requests</button>
+</section>
+```
+
+The example in `demo/voice.js` handles submenus and shortcuts while the
+menu has focus. Escape goes back one level. Selections preview text locally
+without playing audio or sending messages.
+
 ## Loading bar
 
 Set `--value` to the loaded percentage and keep `aria-valuenow` in sync. The

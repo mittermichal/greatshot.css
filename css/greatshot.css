@@ -72,6 +72,22 @@
 .gs-help--spectator dl { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
 .gs-help--spectator dt { text-align: right; }
 
+/* ET: Legacy wm_quickmessage.menu, scaled from a 204 by 136 panel */
+.gs-voice {
+  width: 20.4rem; max-width: 100%; min-height: 13.6rem; padding: 2px;
+  border: 1px solid var(--gs-line); background: rgb(0 0 0 / 75%); color: var(--gs-text);
+  font: 700 0.9375rem/1.2rem var(--gs-mono); overflow-wrap: anywhere;
+}
+.gs-voice__title {
+  margin: 0 0 0.2rem; padding: 0 0.3rem; background: var(--gs-title);
+  font: 900 0.875rem/1.2rem var(--gs-font); text-transform: uppercase;
+}
+.gs-voice button {
+  display: block; width: 100%; padding: 0 0.4rem; border: 0; background: transparent;
+  color: inherit; font: inherit; text-align: left; text-shadow: 1px 1px #000; cursor: pointer;
+}
+.gs-voice button:is(:hover, :focus-visible) { color: var(--gs-accent); background: var(--gs-highlight); outline-offset: -2px; }
+
 /* Rows: right-aligned label, value directly after it */
 .gs-row { display: grid; grid-template-columns: var(--gs-label) minmax(0, 1fr); gap: 0.5rem; align-items: center; min-height: 1.6rem; padding: 0.05rem 0.35rem; text-shadow: 1px 1px #000; }
 .gs-row > :first-child { text-align: right; overflow-wrap: anywhere; }
