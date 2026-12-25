@@ -65,6 +65,21 @@ for (const [i, row] of [...body.rows].entries()) {
     mod, features, fav, local: i % 8 === 0, ping: Number(latency.textContent) });
 }
 
+const scenes = {
+  "Quarry Road": "road", "Salt Harbour": "coast", "Mill Bridge": "bridge", "Signal Hill": "hills",
+  "Rail Depot": "depot", "River Bend": "bridge", "Frost Line": "hills", "Old Town": "town",
+  "Hill 42": "hills", "Night Train": "depot", "Stone Crossing": "bridge", "Ridge Road": "road",
+  "Steel Works": "depot", "East Gate": "town", "Lighthouse": "coast", "Dry Creek": "road"
+};
+function updatePreview() {
+  const map = servers.get(selected())?.map;
+  const scene = scenes[map];
+  byId("map-scene").setAttribute("href", scene ? "#" + scene : "#hills");
+  byId("preview-name").textContent = scene ? map : "greatshot.css";
+  document.querySelector(".levelshot").classList.toggle("is-empty", !scene);
+}
+list.addEventListener("gs-change", updatePreview);
+
 function updateList() {
   const source = byId("source").textContent;
   const search = byId("map-filter").value.trim().toLowerCase();
@@ -88,6 +103,7 @@ function updateList() {
     row.setAttribute("aria-selected", row === target);
     row.tabIndex = row === target ? 0 : -1;
   }
+  updatePreview();
   byId("server-count").textContent = `Filtered/Total: ${count}/${total}`;
   byId("no-servers").hidden = count !== 0;
   byId("show-info").disabled = byId("show-join").disabled = !count;

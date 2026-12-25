@@ -342,6 +342,9 @@ export function init(root = document) {
     fn(el);
   });
   each("dialog.gs-dialog:not([data-gs-no-close])", dialog);
+  each("button.gs-marquee", el => {
+    el.addEventListener("click", () => el.setAttribute("aria-pressed", el.getAttribute("aria-pressed") !== "true"));
+  });
   each("[data-gs-cycle]", cycle);
   each("[data-gs-tri]", tri);
   each("[data-gs-bind]", bind);

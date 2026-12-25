@@ -1,11 +1,28 @@
-.browser { padding: 0.5rem; background: rgb(0 0 0 / 65%); text-shadow: 1px 1px #000; }
-.browser-filters, .browser-results { padding: 2px 0.5rem 0.5rem; border: 1px solid var(--gs-line); background: var(--gs-panel-2); }
+.browser { padding: 0 0.5rem 0.5rem; background: rgb(0 0 0 / 65%); text-shadow: 1px 1px #000; }
+.browser > .gs-window__title { margin: 2px calc(2px - 0.5rem) 0.5rem; text-shadow: none; }
+.browser-top { display: grid; grid-template-columns: minmax(0, 3.35fr) minmax(0, 1fr); gap: 0.4rem; }
+.browser-preview { grid-column: 2; grid-row: 1 / 3; }
+.browser-motd, .browser-preview, .browser-filters, .browser-results { padding: 2px 0.5rem 0.5rem; border: 1px solid var(--gs-line); background: var(--gs-panel-2); }
 .browser-title {
   display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
   margin: 0 calc(2px - 0.5rem) 0.5rem; padding-left: 0.25rem;
   background: var(--gs-title); font: 900 0.875rem/1.35 var(--gs-font); text-shadow: none;
 }
-.browser-title h2 { margin: 0 auto 0 0; font: inherit; text-transform: uppercase; }
+.browser-title h3 { margin: 0 auto 0 0; font: inherit; text-transform: uppercase; }
+h3.browser-title { text-transform: uppercase; }
+.browser-motd, .browser-preview { padding-bottom: 0.15rem; }
+.browser-motd .browser-title, .browser-preview .browser-title { margin-bottom: 0.15rem; }
+.levelshot {
+  position: relative; aspect-ratio: 4 / 3; margin: 0.3rem -0.15rem;
+  background: #adada7; border: 0.2rem solid #d5d4cb; transform: rotate(-0.7deg);
+  box-shadow: 1px 2px 3px #000; color: #edece5;
+}
+.levelshot svg { display: block; width: 100%; }
+.levelshot figcaption {
+  position: absolute; inset: auto 0 0; padding: 0.25rem; text-align: center;
+  background: rgb(0 0 0 / 65%); text-transform: uppercase;
+}
+.levelshot.is-empty figcaption { top: 0; display: grid; place-items: center; }
 .browser .gs-btn { padding: 0.05rem 0.25rem; font: 700 1rem/1.2 var(--gs-mono); }
 .browser-title .gs-btn { width: 7rem; font-size: 0.875rem; padding: 0; }
 .sources, .filter-options, .browser-actions, .browser-footer {
@@ -14,7 +31,7 @@
 .filter-options { margin-top: 0.4rem; line-height: 1.3; }
 .filter-options label { display: flex; align-items: center; gap: 0.35rem; }
 .filter-options .gs-value { padding: 0; }
-#map-filter { padding: 0 0.25rem; border: 0; width: 12rem; }
+#map-filter { padding: 0 0.25rem; border: 0; width: min(12rem, 75%); }
 #source { color: #43ff36; animation: none; }
 #source[data-source="Local"] { color: #46ffff; }
 #source[data-source="Favorites"] { color: #ffed42; }
@@ -44,13 +61,21 @@
 .browser-footer .gs-btn { font-size: 1.2rem; text-decoration: none; text-align: center; }
 #status { margin: 0.5rem 0 0; }
 #status:empty { display: none; }
+@media (max-width: 54rem) {
+  .browser-top { grid-template-columns: 1fr minmax(10rem, 23%); }
+  .filter-options { grid-template-columns: minmax(0, 1.3fr) repeat(2, 1fr); }
+  #flags { font-size: 0.8125rem; }
+}
 @media (max-width: 46rem) {
+  .browser-top { grid-template-columns: minmax(0, 1fr); }
+  .browser-preview { grid-column: 1; grid-row: auto; }
+  .levelshot { max-width: 13rem; margin: 0.4rem auto; }
   .filter-options { display: block; }
   #flags { margin-top: 0.5rem; }
   .browser-actions { grid-template-columns: repeat(2,1fr); }
 }
 @media (max-width: 32rem) {
-  .browser .gs-btn { font-size: 0.8125rem; }
+  .browser .gs-btn { font-size: 0.8125rem; padding-inline: 0.1rem; }
   .sources, .browser-actions { gap: 0.2rem; }
   .browser-title { gap: 0.2rem; }
   .browser-title .gs-btn { width: 5rem; }

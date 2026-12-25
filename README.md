@@ -45,6 +45,18 @@ styles in `demo/browser.css`. Click the Source value to cycle through Local,
 Internet and Favorites without clearing filters. Right-click cycles backwards.
 The three source buttons reset filters. Favorites last until the page reloads.
 
+The Play preview pairs each selected map with an original 4:3 landscape.
+Several demo maps share an illustration. The message of the day uses
+`.gs-marquee`. Click or press Space to toggle a static copy with the optional
+script. Reduced-motion mode displays the entire message without scrolling.
+
+```html
+<button type="button" class="gs-marquee" aria-label="Pause message of the day"
+        aria-pressed="false" aria-describedby="daily-message">
+  <span id="daily-message">*** Welcome to greatshot.css! ***</span>
+</button>
+```
+
 ## Tooltips
 
 Add `.gs-tooltip` to a settings row or wrap a control in a span. Link the

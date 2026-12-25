@@ -104,35 +104,111 @@
   </section>
 
   <section class="gs-window browser" aria-label="Find a server">
-    <div class="browser-filters">
-      <div class="browser-title">
-        <h2>Filters</h2><button class="gs-btn" id="reset-filters">Reset</button>
+    <h2 class="gs-window__title">Play</h2>
+    <div class="browser-top">
+      <div class="browser-motd">
+        <h3 class="browser-title">Message of the day</h3>
+        <button type="button" class="gs-marquee" aria-label="Pause message of the day" aria-pressed="false" aria-describedby="daily-message">
+          <span id="daily-message">*** Welcome to greatshot.css! ***</span>
+        </button>
       </div>
-      <div class="sources">
-        <button class="gs-btn" aria-pressed="true">Internet</button>
-        <button class="gs-btn" aria-pressed="false">Favorites</button>
-        <button class="gs-btn" aria-pressed="false">Local</button>
-      </div>
-      <div class="filter-options">
-        <div>
-          <div class="gs-tooltip"><span id="source-label">Source:</span>
-            <button class="gs-value" id="source" aria-labelledby="source-label source" aria-describedby="source-tip" data-gs-cycle="Local|Internet|Favorites">Internet</button>
-            <span role="tooltip" id="source-tip">Cycle sources without resetting filters. Right-click to go back.</span>
-          </div>
-          <div><span id="type-label">Game type:</span>
-            <button class="gs-value" id="game-type" aria-labelledby="type-label game-type" data-gs-cycle="All|Objective|Stopwatch|Campaign|LMS|Map Voting">All</button>
-          </div>
-          <div><span id="mod-label">Mod:</span>
-            <button class="gs-value" id="mod" aria-labelledby="mod-label mod" data-gs-cycle="All|Legacy|ETPub|Jaymod|NoQuarter|N!tmod|silEnT|True Combat|ETNam|ETrun|ETJump|TJMod|Original|Other">All</button>
-          </div>
-          <label>Map: <input class="gs-input" id="map-filter" type="search" maxlength="25"></label>
+      <div class="browser-filters">
+        <div class="browser-title">
+          <h3>Filters</h3><button class="gs-btn" id="reset-filters">Reset</button>
         </div>
-        <div id="flags"></div>
+        <div class="sources">
+          <button class="gs-btn" aria-pressed="true">Internet</button>
+          <button class="gs-btn" aria-pressed="false">Favorites</button>
+          <button class="gs-btn" aria-pressed="false">Local</button>
+        </div>
+        <div class="filter-options">
+          <div>
+            <div class="gs-tooltip"><span id="source-label">Source:</span>
+              <button class="gs-value" id="source" aria-labelledby="source-label source" aria-describedby="source-tip" data-gs-cycle="Local|Internet|Favorites">Internet</button>
+              <span role="tooltip" id="source-tip">Cycle sources without resetting filters. Right-click to go back.</span>
+            </div>
+            <div><span id="type-label">Game type:</span>
+              <button class="gs-value" id="game-type" aria-labelledby="type-label game-type" data-gs-cycle="All|Objective|Stopwatch|Campaign|LMS|Map Voting">All</button>
+            </div>
+            <div><span id="mod-label">Mod:</span>
+              <button class="gs-value" id="mod" aria-labelledby="mod-label mod" data-gs-cycle="All|Legacy|ETPub|Jaymod|NoQuarter|N!tmod|silEnT|True Combat|ETNam|ETrun|ETJump|TJMod|Original|Other">All</button>
+            </div>
+            <label>Map: <input class="gs-input" id="map-filter" type="search" maxlength="25"></label>
+          </div>
+          <div id="flags"></div>
+        </div>
+      </div>
+      <div class="browser-preview">
+        <h3 class="browser-title">Preview</h3>
+        <figure class="levelshot">
+          <svg viewBox="0 0 240 180" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#777b7b"/><stop offset=".6" stop-color="#eeeae1"/>
+              </linearGradient>
+              <filter id="grain">
+                <feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+              <path id="pine" fill="#222522" d="M0 0l-6 15 3-2-7 13 5-2-9 16 12-3v10h4V37l12 3-9-16 5 2-7-13 3 2Z"/>
+              <g id="hills">
+                <path fill="#888a83" d="M0 76l44-33 11 8 28-19 31 28 16-8 43 23 37-30 30 17v118H0Z"/>
+                <path fill="#c6c6bd" d="M55 51l28-19 31 28-26-16 4 9-12-10-19 16 8-13Z"/>
+                <path fill="#5b605b" d="M0 65l35 10 54 28 55-16 36-15 60-7v115H0Z"/>
+                <path fill="#383c39" d="M0 107l55-11 38 12 70-6 32-16 45-6v100H0Z"/>
+              </g>
+              <g id="road">
+                <use href="#hills"/>
+                <path fill="#bcbcb1" d="M91 100q127-8 53 24t30 56H21q-12-29 86-56t-16-24"/>
+                <path fill="#71746c" d="M0 83l38-9 42 21-26 5 31 13-85 25Z"/>
+                <path fill="#232723" d="M240 82l-27 4-24 20-8 23-26 14 60 37h25Z"/>
+                <use href="#pine" transform="translate(201 40) scale(1.7)"/>
+                <use href="#pine" transform="translate(224 8) scale(2.2)"/>
+                <use href="#pine" transform="translate(36 57) scale(.8)"/>
+              </g>
+              <g id="coast">
+                <use href="#hills"/>
+                <path fill="#9ea5a3" d="M0 99h240v81H0Z"/>
+                <path stroke="#e0e0d9" stroke-width="2" d="M30 109h54m-22 8h61m-89 14h58m15-22h64m-80 17h42m-35 15h65"/>
+                <path fill="#343835" d="M0 105l39-15 40 14-52 10-27 10Zm240-23-74 7-44 24 46 7 72-13Z"/>
+                <path fill="#deddd2" d="M166 93l6-55h13l6 55Z"/>
+                <path fill="#282b2a" d="M179 22l13 10h-26ZM168 32h21v12h-21Zm1 27h19l1 10h-21Zm-28 34V77l11-9 12 9v16Z"/>
+                <path fill="#f3edc8" d="M172 34h12v5h-12Z"/>
+              </g>
+              <g id="bridge">
+                <use href="#hills"/>
+                <path fill="#adb2ac" d="M119 107L18 180h222l-95-73Z"/>
+                <path fill="#292c29" d="M0 68h240v60h-27a22 32 0 0 0-44 0h-13a36 45 0 0 0-72 0H71a22 32 0 0 0-44 0H0Z"/>
+                <path stroke="#aaa99e" stroke-width="3" d="M0 72h240"/>
+                <use href="#pine" transform="translate(28 19) scale(1.2)"/>
+                <use href="#pine" transform="translate(205 38) scale(.8)"/>
+              </g>
+              <g id="depot">
+                <use href="#hills"/>
+                <path fill="#343532" d="M12 107V64l31-19 28 19v44Zm138 0V70l40-22 39 22v40ZM171 58V17h10v41Z"/>
+                <path stroke="#bdbba9" stroke-width="7" stroke-dasharray="9 6" d="M20 74h42m96 6h64"/>
+                <path stroke="#bcbcb4" stroke-width="4" d="M102 95L26 180m85-85 36 85"/>
+                <path stroke="#191b1a" stroke-width="3" d="M84 102h35m-47 10h52m-65 13h78m-98 17h113"/>
+              </g>
+              <g id="town">
+                <use href="#hills"/>
+                <path fill="#454642" d="M51 111V60l25-17 26 17v55Zm48-10V41l12-32 12 32v60Zm21 3V70l20-13 20 13v34Z"/>
+                <path fill="#212321" d="M0 136V47l24-27 40 27v77Zm240-2V53l-39-29-47 29v70Z"/>
+                <path stroke="#aaa897" stroke-width="11" stroke-dasharray="7 12" d="M8 62h48M8 85h48m104-19h80m-80 23h80M108 51h8"/>
+                <path fill="#aaa99f" d="M102 112h30l78 68H34Z"/>
+              </g>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h240v180H0Z"/>
+            <use id="map-scene" href="#road"/>
+            <path filter="url(#grain)" opacity=".32" d="M0 0h240v180H0Z"/>
+          </svg>
+          <figcaption id="preview-name">Quarry Road</figcaption>
+        </figure>
       </div>
     </div>
     <div class="browser-results">
       <div class="browser-title">
-        <h2>Server browser</h2>
+        <h3>Server browser</h3>
         <span id="server-count" aria-live="polite"></span>
         <button class="gs-btn" id="refresh">Refresh</button>
       </div>

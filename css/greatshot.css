@@ -154,6 +154,24 @@
 }
 .gs-slider:is(:hover, :focus-visible) { filter: brightness(1.25); }
 
+/* Message of the day */
+.gs-marquee {
+  display: block; overflow: hidden; width: 100%; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-shadow: inherit; text-align: center;
+}
+.gs-marquee > span {
+  display: block; width: -moz-max-content; width: max-content; padding-left: 100%; white-space: nowrap;
+  animation: gs-scroll var(--gs-scroll-duration, 10s) linear infinite; animation-delay: calc(var(--gs-scroll-duration, 10s) / -2);
+}
+@keyframes gs-scroll { to { transform: translateX(-100%); } }
+button.gs-marquee { cursor: pointer; }
+.gs-marquee:focus-visible { outline-offset: -1px; }
+.gs-marquee:not(button):is(:hover, :focus-visible) > span { animation-play-state: paused; }
+.gs-marquee[aria-pressed="true"] > span { animation: none; width: auto; padding: 0; white-space: normal; }
+@media (prefers-reduced-motion: reduce) {
+  .gs-marquee > span { animation: none; width: auto; padding: 0; white-space: normal; }
+}
+
 /* ET: Legacy load panel, scaled from 144 x 20. Clip the fill beneath the stage. */
 .gs-progress {
   --gs-loaded: clamp(0%, var(--value, 0%), 100%);
