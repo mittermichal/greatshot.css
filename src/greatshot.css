@@ -117,7 +117,7 @@
 /* Select with a separate selector cell */
 .gs-select {
   appearance: none; padding-right: 2.4rem; cursor: pointer;
-  background: conic-gradient(from -45deg at 50% 100%, var(--gs-accent) 90deg, transparent 0)
+  background: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0)
       right 0.6rem center / 0.8rem 0.4rem no-repeat,
     linear-gradient(var(--gs-line), var(--gs-line)) right 2rem center / 1px 100% no-repeat, var(--gs-well);
 }

@@ -18,8 +18,13 @@
   h1 { margin: 0; font: 900 clamp(1.7rem, 9vw, 2.2rem)/1.1 var(--gs-font); text-transform: uppercase; color: var(--gs-accent); } header p { margin: 0.3rem 0 0; color: var(--gs-accent); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 1rem; align-items: start; }
   .gs-row:has(.sensitivity) { grid-template-columns: max(var(--gs-label), 12ch) minmax(0, 1fr); }
+  .alias { position: relative; max-width: 18rem; min-width: 0; }
+  .alias input { display: block; }
+  .alias-preview { position: absolute; inset: 0; overflow: hidden; white-space: pre; pointer-events: none; background: transparent; border-color: transparent; }
+  .alias:has(.alias-preview) input { color: transparent; caret-color: var(--gs-accent); text-shadow: none; }
+  .alias:not(:focus-within) .alias-code { display: none; }
   .sensitivity { display: flex; align-items: center; gap: 0.5rem; }
-  .sensitivity output { min-width: 4ch; color: var(--gs-accent); }
+  .sensitivity output { min-width: 4ch; }
   .helpers { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
   .voice-demo { display: grid; gap: 0.65rem; justify-items: start; max-width: 100%; }
   .voice-demo output { color: var(--gs-accent); }
@@ -59,8 +64,11 @@
     <h2 class="gs-window__title">Settings</h2>
     <div class="cols">
       <fieldset class="gs-group" data-gs-fields><legend class="gs-group__title">Player</legend>
-        <div class="gs-row gs-tooltip"><label for="name">Player Alias:</label><input class="gs-input" id="name" aria-describedby="tip-name" value="Marmot">
-          <span role="tooltip" id="tip-name">Choose the name shown to other players. <code>cvar: name</code></span>
+        <div class="gs-row gs-tooltip"><label for="name">Player Alias:</label>
+          <div class="alias">
+            <input class="gs-input" id="name" aria-describedby="tip-name" value="^>Kimi^3|^6AHK" spellcheck="false">
+          </div>
+          <span role="tooltip" id="tip-name">Use ^ followed by a color code, like ^3 for yellow. <code>cvar: name</code></span>
         </div>
         <div class="gs-row gs-tooltip"><label for="fov">Field Of View:</label><input class="gs-input" id="fov" aria-describedby="tip-fov" data-gs-number inputmode="decimal" maxlength="3" size="4" style="width:5ch" value="95">
           <span role="tooltip" id="tip-fov">Set field of view. <code>cvar: cg_fov</code></span>
@@ -434,6 +442,7 @@
     <div class="gs-actions"><button class="gs-btn">Restore</button><button class="gs-btn">Cancel</button></div>
   </form></dialog>
 </main>
+<script type="module" src="./demo/alias.js"></script>
 <script type="module" src="./demo/voice.js"></script>
 <script type="module" src="./demo/browser.js"></script>
 <script type="module">
