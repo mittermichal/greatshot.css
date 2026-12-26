@@ -6,6 +6,8 @@ Menu styling and widget behaviour are derived from the GPLv3 source of Wolfenste
 and ET: Legacy. No game artwork is included.
 Not affiliated with or endorsed by id Software, ZeniMax or the ET: Legacy team.
 
+Samuel Breznjak’s [cs16.css](https://github.com/ekmas/cs16.css) inspired the project layout.
+
 ![greatshot.css menu with six buttons spelling ET. and CSS in two rows](./social-preview.png)
 
 ## Showcase
