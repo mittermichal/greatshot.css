@@ -25,9 +25,9 @@ Samuel Breznjak’s [cs16.css](https://github.com/ekmas/cs16.css) inspired the p
 
 Keep `fonts/` next to `css/`. See `index.html` for markup of every component.
 
-Use `<input type="checkbox" class="gs-check">` for a two-state checkbox with a hand-drawn X. Add `data-gs-tri="0"` for a three-state filter.
+Use `<input type="checkbox" class="gs-check">` for a two-state checkbox with a hand-drawn X. Add the class `gs-check--tick` for a checkmark instead, such as for agreeing to terms. Add `data-gs-tri="0"` for a three-state filter.
 
-Both use the normal text color and brighten on hover or keyboard focus. To keep the marks white, set `--gs-check-mark-color: #fff` on a checkbox or its container. The demo also highlights the active filter borders in `demo/browser.css`.
+All use the normal text color and brighten on hover or keyboard focus. To keep the marks white, set `--gs-check-mark-color: #fff` on a checkbox or its container. The demo also highlights the active filter borders in `demo/browser.css`.
 
 | Attribute | Behaviour |
 |---|---|
