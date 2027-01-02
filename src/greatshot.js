@@ -288,9 +288,10 @@ function hideTip() {
 function tooltip(tip) {
   if (!tip.showPopover) return;
   const host = tip.parentElement;
+  let timer, held, startX, startY;
   tip.popover = "manual";
 
-  function show() {
+  function show(touch) {
     if (activeTip === tip || document.querySelector('.gs-combo > [aria-expanded="true"]')) return;
     hideTip();
     activeTip = tip;
@@ -300,7 +301,9 @@ function tooltip(tip) {
     const edge = 5, gap = 8;
     const right = document.documentElement.clientWidth - edge;
     const bottom = document.documentElement.clientHeight - edge;
-    const above = rect.bottom + gap + height > bottom && rect.top > bottom - rect.bottom;
+    // Above on touch, where the finger would cover it.
+    const above = touch ? rect.top - gap - height >= edge
+      : rect.bottom + gap + height > bottom && rect.top > bottom - rect.bottom;
     const y = above ? rect.top - gap - height : rect.bottom + gap;
     tip.style.left = Math.max(edge, Math.min(rect.left + rect.width / 3, right - width)) + "px";
     tip.style.top = Math.max(edge, Math.min(y, bottom - height)) + "px";
@@ -309,11 +312,51 @@ function tooltip(tip) {
     if (activeTip === tip) hideTip();
   }
   host.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); });
-  host.addEventListener("pointerleave", hide);
+  host.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") hide(); });
   host.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) show(); });
   host.addEventListener("focusout", hide);
   host.addEventListener("click", hide);
+
+  /* Touch: a long press shows the tip instead of using the control. Links and
+     text fields keep the browser's own long press, and sliders can be held. */
+  function press() {
+    cancel();
+    show(true);
+    held = activeTip === tip;
+  }
+  function cancel() {
+    clearTimeout(timer);
+    timer = null;
+  }
+  host.addEventListener("touchstart", e => {
+    cancel();
+    held = false;
+    if (e.touches.length > 1 || e.target.closest(
+      "a[href], textarea, [contenteditable], input:not([type=checkbox], [type=radio])")) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    timer = setTimeout(press, 500);
+  }, { passive: true });
+  host.addEventListener("touchmove", e => {
+    const { clientX, clientY } = e.touches[0];
+    if (Math.hypot(clientX - startX, clientY - startY) > 10) cancel();
+  }, { passive: true });
+  host.addEventListener("touchcancel", cancel);
+  host.addEventListener("touchend", e => {
+    cancel();
+    // No click follows, so letting go does not use the control.
+    if (held && e.cancelable) e.preventDefault();
+  });
+  // Android sends this for a long press, which would also step a cycle back.
+  host.addEventListener("contextmenu", e => {
+    if (e.pointerType === "mouse") return;
+    if (timer) press();
+    if (!held || activeTip !== tip) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
 }
+document.addEventListener("touchstart", hideTip, { capture: true, passive: true });
 document.addEventListener("keydown", e => {
   if (activeTip && e.key === "Escape") {
     e.preventDefault();

@@ -87,6 +87,12 @@ Hover or focus the control to show the tip. With the optional script and
 browser popover support, tips stay within the viewport, appear above the
 control when space is tight below, and dismiss on Escape.
 
+On touch screens, the script shows the tip on a long press. The control is not
+used when the finger lifts, and the tip stays until the next touch or scroll.
+Links, text fields and sliders keep their normal long press. In a settings row,
+long-press the label instead. A tip on a `data-gs-cycle` or `data-gs-tri` control
+replaces stepping back by long press on Android.
+
 ## Dialogs
 
 Open a native `<dialog class="gs-dialog">` with `showModal()`. The optional

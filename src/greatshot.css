@@ -324,6 +324,11 @@ span.gs-tooltip { display: inline-block; }
 }
 .gs-tooltip:is(:hover, :focus-within):not(:has([aria-expanded="true"])) > [role="tooltip"]:not([popover]) { display: block; }
 .gs-tooltip > [role="tooltip"][popover] { position: fixed; inset: auto; overflow: visible; }
+/* With the script, a long press shows the tip, so it must not select text. */
+@media (any-pointer: coarse) {
+  .gs-tooltip:has(> [role="tooltip"][popover]) { user-select: none; -webkit-touch-callout: none; }
+  .gs-tooltip :is(a, input, textarea, [contenteditable]) { user-select: text; -webkit-touch-callout: default; }
+}
 
 .gs, .gs * { scrollbar-color: var(--gs-line) var(--gs-well); }
 @media (max-width: 30rem) { :root { --gs-label: 40%; } }
